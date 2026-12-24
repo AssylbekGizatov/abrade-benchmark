@@ -806,6 +806,27 @@ def supplied(cfg: dict, llm: LLM, split: str, judge: str, mode: str = "batch") -
     write_jsonl(RESULTS / split / "supplied.jsonl.gz", rows)
 
 
+LEAK = schema({"verdict": enum("stated", "hinted", "open"), "quote": S})
+
+
+def leaks(cfg: dict, llm: LLM, split: str, mode: str = "batch") -> None:
+    """Does the text of a puzzle give the explanation away? Two texts per cell with a planted answer check the check."""
+    rows = read_jsonl(DATA / "items" / f"{split}_setups.jsonl")
+    planted = {s["item"] for s in first_per_cell(rows, 2)}
+    jobs, meta = [], {}
+    for s in rows:
+        puzzle = f"{s['context']} {s['observation']}".strip()
+        texts = {s["item"]: puzzle}
+        if s["item"] in planted:
+            texts[f"{s['item']}|planted"] = f"{puzzle} {s['explanation']}"
+        for jid, text in texts.items():
+            meta[jid] = {"item": s["item"], "planted": jid.endswith("planted")}
+            user = prompt("leak", field=cfg["strata"][s["stratum"]]["field"], puzzle=text, explanation=s["explanation"])
+            jobs.append(Job(id=jid, model=cfg["models"]["rivals"], schema=LEAK, effort="medium", expect_out=300, user=user))
+    answers = llm.run(mixed(cfg, jobs, "leaks"), f"leaks-{split}", mode)
+    write_jsonl(RESULTS / split / "leaks.jsonl", [{**meta[j], **a["data"]} for j, a in answers.items() if a.get("ok")])
+
+
 # --- shared ------------------------------------------------------------------
 def load_weights(split: str) -> dict[str, dict[int, float]]:
     out: dict[str, dict[int, float]] = defaultdict(dict)

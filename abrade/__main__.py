@@ -18,6 +18,7 @@ Stages run in this order. Those marked with a dollar sign call the Claude API.
   abduce     $ open and four-option abduction tasks
   match      $ compare written explanations with the authors' (--judge MODEL)
   supplied   $ what the model wrote where the explanation was missing (--judge MODEL)
+  leaks      $ does the text of a puzzle give the explanation away?
   analyse      all statistics, written to results/<split>/summary.json
   figures      every figure of the paper, written to figures/
   spend        what has been spent so far
@@ -77,6 +78,7 @@ def main(argv: list[str] | None = None) -> int:
         "abduce": lambda: stages.abduce(cfg, llm, args.split, args.mode),
         "match": lambda: stages.match(cfg, llm, args.split, judge, args.mode),
         "supplied": lambda: stages.supplied(cfg, llm, args.split, judge, args.mode),
+        "leaks": lambda: stages.leaks(cfg, llm, args.split, args.mode),
         "analyse": lambda: heavy("analysis").run(cfg, args.split, log=say),
         "figures": lambda: heavy("diagrams").draw_all(cfg, args.split, say),
         "spend": lambda: say(f"spent ${llm.spent:.2f}, left ${llm.remaining:.2f} of ${cfg['budget']['cap_usd']:.2f}"),

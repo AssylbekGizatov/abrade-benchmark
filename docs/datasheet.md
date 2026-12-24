@@ -30,6 +30,7 @@ The questions follow Gebru et al., Datasheets for Datasets, Communications of th
 | `results/main/open.jsonl.gz`, `matches.jsonl.gz` | five explanations; a comparison with the authors' one |
 | `results/main/choices.jsonl.gz` | an answer in the four-option task |
 | `results/main/supplied.jsonl.gz` | the explanation a model wrote where the draft had none |
+| `results/main/leaks.jsonl` | whether the text of a puzzle gives its explanation away; planted cases included |
 | `results/main/novelty.jsonl` | novelty weights of one claim |
 | `results/pilot/` | the same files for the 12 pilot papers, which are not part of the benchmark |
 

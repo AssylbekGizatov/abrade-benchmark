@@ -56,7 +56,7 @@ Test another Claude model: add its name to `models.under_test` and its price to 
 ```
 python -m abrade harvest screen ledger roles setups neighbours novelty --split pilot
 python -m abrade coauthor chain controls qualify abduce --split pilot
-python -m abrade judge match supplied analyse --split pilot --judge claude-opus-5-6
+python -m abrade judge match supplied leaks analyse --split pilot --judge claude-opus-5-6
 python -m abrade spend
 ```
 

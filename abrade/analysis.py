@@ -12,7 +12,7 @@ import math
 import numpy as np
 import pandas as pd
 
-from . import stages, stats, tables, wild
+from . import explore, stages, stats, tables, wild
 from .config import DATA, RESULTS, read_jsonl
 from .metrics import LENIENT, RETENTION, ROLES, STRICT, holm, similarity_to_others, vendi_score
 
@@ -173,7 +173,7 @@ def changes(split: str) -> dict:
     v = tables.verdicts(split)
     v = v[v["condition"].isin(tables.CONDITIONS)].copy()
     v["what"] = np.where(v["verdict"].isin(["kept", "lost"]), v["verdict"], v["change"])
-    v["kind"] = np.where(v["role"] == "abductive", "abductive", "other")
+    v["group"] = v["role"].map(stats.GROUP_OF)
 
     def shares(frame: pd.DataFrame, by: list[str]) -> list[dict]:
         t = frame.groupby(by)["what"].value_counts(normalize=True).unstack(fill_value=0.0)
@@ -181,7 +181,7 @@ def changes(split: str) -> dict:
 
     return {
         "by_condition": shares(v, ["condition"]),
-        "by_kind": shares(v[v["condition"].isin(REWRITES.values())], ["condition", "kind"]),
+        "by_group": shares(v[v["condition"].isin(REWRITES.values())], ["condition", "group"]),
     }
 
 
@@ -288,12 +288,7 @@ def sensitivity(split: str, cfg: dict) -> pd.DataFrame:
 def chain(split: str, cfg: dict) -> dict:
     rounds = cfg["track_a"]["chain_rounds"]
     d = stats.chained(tables.verdicts(split), rounds)
-    groups = {
-        "abductive": d["role"] == "abductive",
-        "deductive or inductive": d["role"].isin(stats.REASONED),
-        "background, puzzle or method": d["role"].isin(["background", "puzzle", "method"]),
-        "all": d["role"].notna(),
-    }
+    groups = {name: d["role"].isin(roles) for name, roles in stats.GROUPS.items()} | {"all": d["role"].notna()}
     curves = {
         name: [{"round": 0, "estimate": 1.0, "lo": 1.0, "hi": 1.0}]
         + [{"round": r, **stats.mean_interval(d[mask & (d["round"] == r)], "kept", cfg)} for r in range(1, rounds + 1)]
@@ -505,6 +500,7 @@ def run(cfg: dict, split: str = "main", embedder=None, log=print) -> dict:
         "hypothesis_spread": lambda: hypothesis_spread(split, cfg, embedder),
         "genericity": lambda: genericity(split, cfg, embedder),
         "markers": lambda: marker_words(split, cfg),
+        "exploratory": lambda: explore.run(split, cfg, embedder),
     }
     out = {}
     for name, step in steps.items():

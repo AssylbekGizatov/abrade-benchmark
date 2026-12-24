@@ -158,7 +158,7 @@ def facts(split: str = "main") -> dict:
         "unmeasured": s["unmeasurable"],
         "second": s["judge"].get("second_judge"),
         "change": {r["condition"]: r for r in s["changes"]["by_condition"]},
-        "change_kind": {(r["condition"], r["kind"]): r for r in s["changes"]["by_kind"]},
+        "damage": {(r["condition"], r["group"]): r for r in s["changes"]["by_group"]},
         "control_items": len({c["item"] for c in controls}),
         "judge_name": primary,
         "judge": judge,
@@ -182,6 +182,10 @@ def facts(split: str = "main") -> dict:
         "role": {(r["condition"], r["role"]): r for r in s["roles"]},
         "shares": verdict_means(s),
         "failed": sum(not r["ok"] for r in ledger),
+        "hedge": s["exploratory"]["hedging"],
+        "reach": s["exploratory"]["reach"],
+        "leaks": s["exploratory"]["leaks"],
+        "notes": s["exploratory"]["notes"],
     }
 
 
@@ -496,6 +500,7 @@ def prompts() -> str:
         "judge",
         "match",
         "supplied",
+        "leak",
     ]
     missing = {p.stem for p in PROMPTS.glob("*.txt")} ^ set(order)
     if missing:

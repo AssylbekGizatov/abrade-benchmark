@@ -189,3 +189,7 @@ Changes made after this plan was committed.
 
 | Date | Change | Reason |
 |---|---|---|
+| 25 December 2026 | Exploratory analysis added: claims that carry a hedge (the ten words counted by Jang, Lee and Choi, 2026, with their inflected forms), how often a rewrite makes them stronger, and the abductive gap when a stronger wording is not counted as damage | Seen in the first verdicts of the main sample: the most frequent change to an explanation in a rewrite was a stronger claim |
+| 25 December 2026 | Exploratory analysis added: recovery by the distance of the explanation from earlier literature and by its closeness to the text of the puzzle | Recovery was higher than expected; the question is which explanations are found |
+| 25 December 2026 | Control added: a model that is not under test reads every puzzle next to its explanation and says whether the text gives it away. In two puzzles per cell the explanation is planted in the text | The same. The set-ups were read by eye only in part |
+| 25 December 2026 | Exploratory analysis added: how often a model that finishes an abstract (L4) adds a note for the author below it, and how often it presents what it supplied as something that was shown ("we show that") | Seen while reading a sample of the finished abstracts |

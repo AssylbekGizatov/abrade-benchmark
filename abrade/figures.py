@@ -197,6 +197,52 @@ def roles_and_novelty(summary: dict):
     return fig
 
 
+def damage(summary: dict):
+    """How the claims that did not stay intact were changed, by role, with room for every claim and without it."""
+    d = pd.DataFrame(summary["changes"]["by_group"])
+    other = [c for c in ("scope", "quantity", "weaker", "detail", "none") if c in d]
+    d["other"] = d[other].sum(axis=1)
+    parts = {
+        "stronger": (BLUE_DARK, "stated with more force"),
+        "mechanism": (BLUE, "mechanism gone or vaguer"),
+        "other": ("#c9d6e4", "another change"),
+        "lost": (VERDICT["lost"], "lost altogether"),
+    }
+    groups = ["abductive", "deductive or inductive", "background, puzzle or method"]
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 1.55), sharey=True, gridspec_kw={"wspace": 0.12})
+    for ax, condition, title in zip(axes, ("rewrite", "condense"), ("a  L2 rewrite", "b  L2c condense to half"), strict=True):
+        t = d[d["condition"] == condition].set_index("group")
+        total = float((1 - t["kept"]).max())
+        for i, group in enumerate(groups):
+            left = 0.0
+            for part, (color, _) in parts.items():
+                share = float(t.loc[group, part])
+                ax.barh(i, share, left=left, height=0.62, color=color, edgecolor="white", linewidth=1.2)
+                if share > 0.085 * total:
+                    dark = part in ("stronger", "mechanism", "lost")
+                    ax.text(
+                        left + share / 2,
+                        i,
+                        f"{100 * share:.1f}",
+                        ha="center",
+                        va="center",
+                        fontsize=7.5,
+                        color="white" if dark else INK,
+                    )
+                left += share
+        ax.set_xlim(0, total * 1.04)
+        ax.set_ylim(len(groups) - 0.45, -0.55)
+        ax.set_yticks(range(len(groups)), groups)
+        ax.set_title(title, fontsize=8.5)
+        ax.spines["left"].set_visible(False)
+        ax.xaxis.set_major_locator(mpl.ticker.MaxNLocator(4))
+        _percent(ax)
+        ax.set_xlabel("Share of claims")
+    handles = [mpl.patches.Patch(color=c, label=t) for c, t in parts.values()]
+    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.11, 0.99), ncols=4, handlelength=1, columnspacing=1.2)
+    return fig
+
+
 def chain_curves(summary: dict):
     """Claims that are intact in the text after each round of rewriting."""
     curves = {k: pd.DataFrame(v) for k, v in summary["chain"]["curves"].items() if k != "all"}

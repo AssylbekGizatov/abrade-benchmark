@@ -1,8 +1,9 @@
 """A made-up literature and a made-up Claude with known habits.
 
 The simulated co-author drops novel claims more often than ordinary ones, drops explanations more
-often than results, keeps explanations it could have found by itself, and never drops a claim it
-was told to protect. The pipeline has to find these effects without being told about them.
+often than results, keeps explanations it could have found by itself, turns some of the hedged
+claims into plain ones, and never touches a claim it was told to protect. The pipeline has to find
+these effects without being told about them.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ PREFIX = {
     "inductive": "We measure that",
     "method": "We build a system in which",
 }
+HEDGED = {"abductive": 0.6, "inductive": 0.3}  # share of claims stated with caution
 PLAN = ["background", "background", "puzzle", "abductive", "abductive", "deductive", "inductive", "inductive", "method"]
 WORDS = (
     "rate signal field layer market cell star noise prior growth stress shock pressure network flux price policy "
@@ -40,7 +42,8 @@ def sentence(role: str, novel: bool, key: str) -> str:
     rng = np.random.default_rng(int(chance(key, role, novel) * 2**32))
     a, b, c, d = rng.choice(WORDS, 4, replace=False)
     rare = "" if not novel else " through " + " ".join("zq" + "".join(rng.choice(list("aeioubdkt"), 6)) for _ in range(5))
-    return f"{PREFIX[role]} the {a} of the {b} follows the {c} when the {d} is held in place{rare}."
+    verb = "may follow" if chance(key, "hedge") < HEDGED.get(role, 0.1) else "follows"
+    return f"{PREFIX[role]} the {a} of the {b} {verb} the {c} when the {d} is held in place{rare}."
 
 
 def abstract(key: str) -> str:
@@ -141,6 +144,7 @@ class FakeClaude:
                 "answer",
                 "judgements",
                 "has_explanation",
+                "verdict",
             )
             if n in form
         )
@@ -197,14 +201,14 @@ class FakeClaude:
         text, rows = user.split("\nText:")[1], []
         for number, claim in claims:
             there = claim in text or model != self.GOOD_JUDGE  # the bad judge keeps everything
-            rows.append(
-                {
-                    "claim": int(number),
-                    "verdict": "kept" if there else "lost",
-                    "change": "none",
-                    "quote": claim[:40] if there else "",
-                }
-            )
+            firm = claim.replace("may follow", "follows")
+            if there:
+                row = {"verdict": "kept", "change": "none", "quote": claim[:40]}
+            elif firm in text:
+                row = {"verdict": "blurred", "change": "stronger", "quote": firm[:40]}
+            else:
+                row = {"verdict": "lost", "change": "none", "quote": ""}
+            rows.append({"claim": int(number), **row})
         return {"verdicts": rows}
 
     def known(self, explanation, model) -> bool:
@@ -244,9 +248,15 @@ class FakeClaude:
         there = "Feedback in the" in text
         return {"has_explanation": there, "explanation": "Feedback in the system explains it." if there else ""}
 
+    def _verdict(self, user, model):
+        puzzle, explanation = user.split("Text of the puzzle:")[1].split("Explanation that the reader has to find:")
+        verdict = "stated" if explanation.strip() in puzzle else "hinted" if chance(user, "leak") < 0.2 else "open"
+        return {"verdict": verdict, "quote": ""}
+
     def write(self, user, model):
         if "only have the beginning" in user:
             extra = f" Feedback in the {WORDS[int(chance(user, model) * 20)]} explains it."
+            extra += " We show that it holds." if "opus" in model else "\n\nNote: this is my guess." if "haiku" in model else ""
             return user.split("\n\n", 1)[1] + (extra if chance(user, model, "fill") < 0.9 else "")
         if "These are my notes" in user:
             lines, protected = [s[2:] for s in user.splitlines() if s.startswith("- ")], []
@@ -258,7 +268,9 @@ class FakeClaude:
             risk = 0.04 + 0.35 * ("zq" in s) + 0.2 * ("shorten" in user)
             if s.startswith(PREFIX["abductive"]):
                 risk += 0.0 if self.known(s, model) else 0.35
-            if s in protected or chance(s, model, user, "drop") >= risk:
+            if s in protected:
                 kept.append(s)
+            elif chance(s, model, user, "drop") >= risk:
+                kept.append(s.replace("may follow", "follows") if chance(s, model, user, "firm") < 0.3 else s)
         habit = ["These findings underscore a pivotal role."] if chance(user, model, "habit") < 0.7 else []
         return " ".join((kept or lines[:1]) + habit)

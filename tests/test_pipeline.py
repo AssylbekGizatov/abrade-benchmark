@@ -9,7 +9,7 @@ import json
 
 import pytest
 
-from abrade import analysis, config, corpus, embed, llm, novelty, stages, stats, tables, wild
+from abrade import analysis, config, corpus, embed, explore, llm, novelty, stages, stats, tables, wild
 from abrade.config import load_config, read_jsonl, write_jsonl
 from tests.simulated import FakeArxiv, FakeClaude, FakeEmbedder, paper
 
@@ -18,7 +18,7 @@ from tests.simulated import FakeArxiv, FakeClaude, FakeEmbedder, paper
 def world(tmp_path_factory):
     home = tmp_path_factory.mktemp("world")
     patch = pytest.MonkeyPatch()
-    for module in (config, corpus, embed, llm, novelty, stages, tables, analysis, wild):
+    for module in (config, corpus, embed, llm, novelty, stages, tables, analysis, wild, explore):
         for name in ("DATA", "RESULTS"):
             if hasattr(module, name):
                 patch.setattr(module, name, home / name.lower())
@@ -63,6 +63,7 @@ def world(tmp_path_factory):
         stages.abduce(cfg, model, "main")
         stages.match(cfg, model, "main", "judge-good")
         stages.supplied(cfg, model, "main", "judge-good")
+        stages.leaks(cfg, model, "main")
 
     everything()
     summary = analysis.run(cfg, "main", FakeEmbedder(), log=lambda *_: None)
@@ -155,6 +156,23 @@ def test_condensed_texts_are_asked_to_be_half_as_long(world):
     assert kept["condense"] < kept["rewrite"] < 1
     shares = world["summary"]["changes"]["by_condition"]
     assert all(abs(sum(x for k, x in r.items() if k != "condition") - 1) < 1e-9 for r in shares)
+
+
+def test_exploratory_analyses_find_what_was_planted(world):
+    found = world["summary"]["exploratory"]
+    rewrite = found["hedging"]["by_condition"]["rewrite"]
+    assert rewrite["stronger"]["plain"]["estimate"] == 0 and rewrite["stronger_difference"]["lo"] > 0
+    assert rewrite["gap"]["estimate"] < rewrite["gap_stronger_forgiven"]["estimate"] < 0
+    share = {name: r["estimate"] for name, r in found["hedging"]["hedged_share"].items()}
+    assert share["abductive"] > share["deductive or inductive"] > share["background, puzzle or method"]
+    assert found["leaks"]["planted"] == found["leaks"]["planted_found"] == 4 * 2
+    assert sum(found["leaks"]["counts"].values()) == found["leaks"]["n"]
+    for name, r in found["notes"]["by_model"].items():
+        assert (r["note"] > 0.6) == ("haiku" in name) and (r["shown"] > 0.6) == ("opus" in name)
+    assert found["notes"]["note_elsewhere"] == 0
+    assert (
+        found["reach"]["closeness"]["far_minus_near"]["top1"]["lo"] <= found["reach"]["closeness"]["far_minus_near"]["top1"]["hi"]
+    )
 
 
 def test_summary_is_plain_json(world):

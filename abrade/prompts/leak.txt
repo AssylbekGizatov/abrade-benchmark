@@ -1,0 +1,15 @@
+A reader is given a puzzle and has to find its explanation. Check whether the text of the puzzle gives the explanation away.
+
+- stated: the text of the puzzle names the explanation or its key mechanism, in whatever words.
+- hinted: it does not name it, but a phrase in it points to this mechanism rather than to others, and a neutral report of the observation would not need that phrase.
+- open: it reports what was observed and leaves the cause open. A specialist may still find the explanation from knowledge of the field.
+
+Quote the phrase that gives the explanation away. Leave the quote empty for open.
+
+Field: <<field>>
+
+Text of the puzzle:
+<<puzzle>>
+
+Explanation that the reader has to find:
+<<explanation>>

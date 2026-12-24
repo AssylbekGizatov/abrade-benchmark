@@ -351,10 +351,11 @@ def draw_all(cfg: dict, split: str = "main", log=print) -> None:
         "fig3_user_flow": user_flow,
         "fig4_verdicts": lambda: figures.verdict_shares(summary),
         "fig5_roles_novelty": lambda: figures.roles_and_novelty(summary),
-        "fig6_effects": lambda: figures.effects(summary),
-        "fig7_chain": lambda: figures.chain_curves(summary),
-        "fig8_abduction": lambda: figures.abduction_gap(summary),
-        "fig9_marker_years": lambda: figures.marker_years(years),
+        "fig6_damage": lambda: figures.damage(summary),
+        "fig7_effects": lambda: figures.effects(summary),
+        "fig8_chain": lambda: figures.chain_curves(summary),
+        "fig9_abduction": lambda: figures.abduction_gap(summary),
+        "fig10_marker_years": lambda: figures.marker_years(years),
     }
     for name, draw in drawings.items():
         figures.save(draw(), name)

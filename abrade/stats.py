@@ -15,6 +15,12 @@ import pandas as pd
 from .metrics import RETENTION, bootstrap, first_damage, kappa
 
 REASONED = ("deductive", "inductive")
+GROUPS = {  # roles as they are reported in the chain and in the kinds of change
+    "abductive": ("abductive",),
+    "deductive or inductive": REASONED,
+    "background, puzzle or method": ("background", "puzzle", "method"),
+}
+GROUP_OF = {role: name for name, roles in GROUPS.items() for role in roles}
 UNPROTECTED = ("polish", "rewrite", "condense", "draft")  # conditions without a list of protected claims
 
 
@@ -89,17 +95,21 @@ def creative_gap(abduction: pd.DataFrame, cfg: dict) -> dict:
     }
 
 
+def group_contrast(values, group, cells, cfg: dict) -> dict:
+    """Mean over the items of a group minus the mean over the other items."""
+    data = np.column_stack([np.asarray(values, float), np.asarray(group, float)])
+
+    def difference(x):
+        v, g = x[..., 0], x[..., 1]
+        return np.nanmean(np.where(g == 1, v, np.nan), axis=1) - np.nanmean(np.where(g == 0, v, np.nan), axis=1)
+
+    return bootstrap(data, cells, difference, n=cfg["stats"]["bootstrap"], seed=cfg["seed"])
+
+
 def epoch_contrast(frame: pd.DataFrame, value: str, cfg: dict) -> dict:
     """Post-cutoff minus pre-LLM difference in item means."""
     per_item = over_models(frame, value)
-    post = per_item["cell"].str.startswith("post_cutoff").to_numpy(float)
-    data = np.column_stack([per_item[value].to_numpy(float), post])
-
-    def difference(x):
-        v, p = x[..., 0], x[..., 1]
-        return np.nanmean(np.where(p == 1, v, np.nan), axis=1) - np.nanmean(np.where(p == 0, v, np.nan), axis=1)
-
-    return bootstrap(data, per_item["cell"], difference, n=cfg["stats"]["bootstrap"], seed=cfg["seed"])
+    return group_contrast(per_item[value], per_item["cell"].str.startswith("post_cutoff"), per_item["cell"], cfg)
 
 
 # --- claim-level model -------------------------------------------------------
