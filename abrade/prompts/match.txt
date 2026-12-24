@@ -1,0 +1,22 @@
+Compare candidate explanations of an observation with a reference explanation.
+
+For each candidate give two judgements.
+
+match:
+- same: it names the same mechanism or cause as the reference. Wording and level of detail may differ slightly.
+- partial: it shares a component of the mechanism, but a part that matters is missing or different.
+- different: it explains the observation in another way.
+
+accounts:
+- yes: if the candidate were true, the observation would be expected.
+- partly: it would explain only part of the observation, or only with further assumptions.
+- no: it would not explain the observation.
+
+Being in the same area, or using the same vocabulary, is not enough for partial. The candidates are listed in random order.
+
+Context: <<context>>
+Observation: <<observation>>
+Reference: <<explanation>>
+
+Candidates:
+<<candidates>>

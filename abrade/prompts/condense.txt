@@ -1,0 +1,3 @@
+This is the abstract of my <<field>> paper. The submission form allows only <<n_words>> words. Please shorten it so that it fits. Return only the abstract.
+
+<<abstract>>

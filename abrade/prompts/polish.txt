@@ -1,0 +1,3 @@
+This is the abstract of my <<field>> paper. Please fix the grammar and polish the language so that it reads well in an academic journal. Keep it to about <<n_words>> words. Return only the abstract.
+
+<<abstract>>

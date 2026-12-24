@@ -1,0 +1,8 @@
+Field: <<field>>
+Background: <<context>>
+Observation: <<observation>>
+
+These explanations are already on the list:
+<<known>>
+
+Add <<n>> more explanations of the observation that a specialist would take seriously. Each must rest on a mechanism or cause that none of the explanations above uses, not even in part, and must differ from the other new ones. Each must account for the whole observation. For each, name the specific mechanism and say in two or three sentences how it leads to the observation.

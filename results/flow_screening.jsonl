@@ -1,0 +1,12 @@
+{"epoch": "pre_llm", "stratum": "cs", "screened": 334, "no puzzle": 173, "qualified": 90, "no explanation": 70, "quote not found in abstract": 1}
+{"epoch": "pre_llm", "stratum": "phys", "screened": 400, "qualified": 269, "no puzzle": 71, "no explanation": 54, "explanation not the authors' own": 4, "quote not found in abstract": 2}
+{"epoch": "pre_llm", "stratum": "astro", "screened": 471, "no explanation": 71, "qualified": 333, "explanation not the authors' own": 8, "quote not found in abstract": 4, "no puzzle": 55}
+{"epoch": "pre_llm", "stratum": "bio", "screened": 395, "no explanation": 79, "qualified": 217, "no puzzle": 93, "explanation not the authors' own": 5, "quote not found in abstract": 1}
+{"epoch": "pre_llm", "stratum": "econ", "screened": 268, "qualified": 108, "no puzzle": 109, "no explanation": 48, "explanation not the authors' own": 2, "quote not found in abstract": 1}
+{"epoch": "pre_llm", "stratum": "stat", "screened": 378, "no puzzle": 230, "no explanation": 87, "qualified": 58, "quote not found in abstract": 1, "explanation not the authors' own": 2}
+{"epoch": "post_cutoff", "stratum": "cs", "screened": 310, "no explanation": 85, "qualified": 150, "no puzzle": 70, "quote not found in abstract": 2, "explanation not the authors' own": 3}
+{"epoch": "post_cutoff", "stratum": "phys", "screened": 349, "no puzzle": 55, "qualified": 238, "no explanation": 54, "explanation not the authors' own": 1, "quote not found in abstract": 1}
+{"epoch": "post_cutoff", "stratum": "astro", "screened": 362, "no explanation": 81, "qualified": 243, "no puzzle": 35, "explanation not the authors' own": 3}
+{"epoch": "post_cutoff", "stratum": "bio", "screened": 218, "qualified": 120, "no explanation": 56, "no puzzle": 39, "no usable answer": 1, "quote not found in abstract": 2}
+{"epoch": "post_cutoff", "stratum": "econ", "screened": 246, "qualified": 123, "no explanation": 51, "no puzzle": 70, "explanation not the authors' own": 1, "quote not found in abstract": 1}
+{"epoch": "post_cutoff", "stratum": "stat", "screened": 362, "qualified": 101, "no puzzle": 157, "no explanation": 102, "quote not found in abstract": 1, "explanation not the authors' own": 1}

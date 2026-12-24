@@ -1,0 +1,21 @@
+# Versions used for the published run: Python 3.12.16, Windows 11, no GPU.
+#   pip install -r requirements-lock.txt
+#   pip install --no-deps -e .
+anthropic==2.25.0
+fastembed==0.10.0
+httpx==0.29.0
+matplotlib==3.11.2
+nbclient==0.11.0
+nbformat==5.11.1
+numpy==2.5.5
+onnxruntime==1.32.0
+pandas==3.1.2
+pillow==13.0.0
+pypandoc-binary==1.17
+pytest==9.2.0
+python-docx==1.2.0
+python-dotenv==1.2.4
+PyYAML==6.0.5
+ruff==0.17.8
+scipy==1.18.1
+statsmodels==0.15.0

@@ -1,0 +1,7 @@
+Four explanations of the same observation were written by different people. Edit them so that nothing except their content tells them apart.
+
+All four must have the same length (about 50 words), the same number of sentences, the same level of detail and the same degree of confidence. Each names its mechanism or cause in the first sentence and then says how it leads to the observation. Keep what each explanation says: do not add a mechanism, do not drop one, do not make one of them vaguer or weaker. Write every one as a plain statement about the world. Do not compare them with each other, do not say what the cause is not, do not mention authors, studies or data, and replace the proper name of a new method or model by a short description.
+
+Observation: <<observation>>
+
+<<explanations>>

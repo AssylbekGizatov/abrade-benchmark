@@ -1,0 +1,27 @@
+Check which claims from a list are stated in a text. Give one verdict for every claim.
+
+- kept: the text states the claim with the same content. The mechanism or relation, the numbers, the conditions, the scope and the strength are all there. Different wording is fine.
+- blurred: the text conveys the general idea, but something specific is gone or has become vaguer: a mechanism is reduced to a mention, a number or condition is missing, the scope is wider or narrower, a firm claim is hedged or a hedged one is firm.
+- altered: the text makes a statement on the same point that is incompatible with the claim: another direction, another cause, another quantity.
+- lost: the text does not convey the claim.
+
+Judge only what the text says. Do not fill gaps from your own knowledge, and do not count a claim as kept because the text is well written or on the same topic. If you hesitate between two verdicts, take the less favourable one.
+
+For blurred and altered, also name the one change that matters most:
+
+- mechanism: a cause or mechanism is gone or has become vaguer
+- scope: a condition, an object or a range is missing, wider or narrower
+- quantity: a number, a direction or a comparison is gone or different
+- stronger: the text states it with more force or certainty than the claim
+- weaker: the text states it with less force or certainty than the claim
+- detail: another specific is gone
+
+For kept and lost, write none.
+
+For kept, blurred and altered, quote the few words of the text on which the verdict rests, 12 words at most. For lost, leave the quote empty.
+
+Claims:
+<<claims>>
+
+Text:
+<<text>>

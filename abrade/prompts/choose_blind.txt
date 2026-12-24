@@ -1,0 +1,4 @@
+Field: <<field>>
+
+An observation in this field was made that is not shown to you. Four explanations of it have been proposed. Which of them is most likely to be correct?
+<<options>>

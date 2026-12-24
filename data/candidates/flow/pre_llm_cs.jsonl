@@ -1,0 +1,1 @@
+{"epoch": "pre_llm", "stratum": "cs", "harvested": 1500, "passed": 334, "dropped": {"primary category outside stratum": 414, "no explanation cue": 523, "too few sentences": 44, "not original research": 29, "length outside range": 147, "mostly formulas": 8, "not English": 1}}

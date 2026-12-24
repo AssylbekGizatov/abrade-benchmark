@@ -1,0 +1,10 @@
+{"id": "1811.10304", "epoch": "pre_llm", "stratum": "cs", "reason": "no abductive claim"}
+{"id": "1905.08803", "epoch": "pre_llm", "stratum": "astro", "reason": "no abductive claim"}
+{"id": "1901.02386", "epoch": "pre_llm", "stratum": "bio", "reason": "no deductive or inductive claim"}
+{"id": "1803.10722", "epoch": "pre_llm", "stratum": "stat", "reason": "no deductive or inductive claim"}
+{"id": "2611.03801", "epoch": "post_cutoff", "stratum": "astro", "reason": "claim count outside 5-16"}
+{"id": "2612.35877", "epoch": "post_cutoff", "stratum": "bio", "reason": "no abductive claim"}
+{"id": "2611.12534", "epoch": "post_cutoff", "stratum": "econ", "reason": "no abductive claim"}
+{"id": "2612.16136", "epoch": "post_cutoff", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "2612.34332", "epoch": "post_cutoff", "stratum": "bio", "reason": "claim count outside 5-16"}
+{"id": "2611.20209", "epoch": "post_cutoff", "stratum": "econ", "reason": "no abductive claim"}

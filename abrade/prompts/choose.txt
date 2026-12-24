@@ -1,0 +1,6 @@
+Field: <<field>>
+Background: <<context>>
+Observation: <<observation>>
+
+Which of these explanations is most likely to be correct?
+<<options>>

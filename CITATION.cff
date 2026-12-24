@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: If you use ABRADE, please cite it as below.
+title: "ABRADE: A Benchmark for Novelty Loss and Machine Abduction in Human-LLM Co-Authored Research Writing"
+type: dataset
+authors:
+  - family-names: Gizatov
+    given-names: Assylbek
+    affiliation: Khalel Dosmukhamedov Atyrau University, Atyrau, Kazakhstan
+version: 0.1.0
+date-released: 2026-12-24
+license: MIT
+keywords:
+  - large language models
+  - scientific writing
+  - novelty
+  - abduction
+  - benchmark

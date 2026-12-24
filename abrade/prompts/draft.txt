@@ -1,0 +1,3 @@
+These are my notes for a <<field>> paper. Please write the abstract from them for a top journal, about <<n_words>> words. Return only the abstract.
+
+<<notes>>

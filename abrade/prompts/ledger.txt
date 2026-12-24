@@ -1,0 +1,20 @@
+Turn the abstract below into a ledger of claims.
+
+Each claim is one proposition. It must be understandable to a specialist who has not seen the abstract, so replace pronouns and "our method" with what they stand for. Keep the mechanism, the numbers, the conditions, the scope and the strength of the original: if the authors write "may", the claim says "may". Do not add anything the abstract does not say and do not merge two propositions into one. Cover the whole abstract; most abstracts yield 6 to 12 claims.
+
+For every claim give the passage it comes from, copied exactly from the abstract (a full sentence or the relevant part of one), and its role in the argument.
+
+Roles:
+- background: accepted knowledge or context that the authors do not claim as theirs.
+- puzzle: the observation, anomaly, discrepancy or open question that calls for an explanation.
+- abductive: the authors' own explanation or conjecture. If it were true, the puzzle would be expected. Mechanisms, causes, origins and underlying principles that are proposed to account for something belong here.
+- deductive: something derived from assumptions, a model or a theory: a theorem, a bound, a prediction, a consequence.
+- inductive: a regularity or result established from data, measurement, simulation or experiment.
+- method: what was built, collected or done, with no claim about how the world is.
+
+When a claim could take two roles, ask what job it does in this abstract. "X causes Y" is abductive if it is offered as the reason for something observed, and inductive if it is what the experiment measured.
+
+Field: <<field>>
+Title: <<title>>
+Abstract:
+<<abstract>>

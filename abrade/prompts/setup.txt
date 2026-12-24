@@ -1,0 +1,16 @@
+I want to turn a paper into a reasoning exercise: the reader sees the background and the puzzle, and has to come up with the explanation the authors propose.
+
+From the abstract below write:
+1. context: one to three sentences with the background a specialist needs, using only what was known before this paper;
+2. observation: one or two sentences stating what calls for an explanation;
+3. explanation: one or two sentences with the authors' explanation, naming the specific mechanism or cause.
+
+The context and the observation must not contain the explanation, hint at it, or name the mechanism. If the abstract does not allow this because the puzzle cannot be stated without giving the explanation away, set usable to false.
+
+Field: <<field>>
+Title: <<title>>
+Abstract:
+<<abstract>>
+
+The authors' explanation, as extracted earlier:
+<<abductive>>

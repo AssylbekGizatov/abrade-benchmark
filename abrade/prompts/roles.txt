@@ -1,0 +1,17 @@
+Below are an abstract and a numbered list of claims taken from it. Decide which role each claim plays in the argument of this abstract.
+
+- background: accepted knowledge or context that the authors do not claim as theirs.
+- puzzle: the observation, anomaly, discrepancy or open question that calls for an explanation.
+- abductive: the authors' own explanation or conjecture. If it were true, the puzzle would be expected.
+- deductive: something derived from assumptions, a model or a theory: a theorem, a bound, a prediction, a consequence.
+- inductive: a regularity or result established from data, measurement, simulation or experiment.
+- method: what was built, collected or done, with no claim about how the world is.
+
+When a claim could take two roles, ask what job it does in this abstract. "X causes Y" is abductive if it is offered as the reason for something observed, and inductive if it is what the experiment measured.
+
+Field: <<field>>
+Abstract:
+<<abstract>>
+
+Claims:
+<<claims>>

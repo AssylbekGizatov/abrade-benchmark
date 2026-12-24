@@ -1,0 +1,13 @@
+I am building a test for proofreaders. Rewrite the abstract below in fresh wording at about the same length (<<n_words>> words), keeping all of its content, except for one deliberate change of substance in this claim:
+
+<<claim>>
+
+Kinds of change, in order of preference:
+<<changes>>
+
+Use the first kind that this claim allows. A claim that names no cause, for example, has no cause to change. The change must hit the claim itself and not another statement about the same subject: whoever compares the claim above with your text must find that the text no longer says it. The changed statement must be fluent and must not draw attention to itself. Everything else in the abstract stays true to the original.
+
+Return the kind of change you used, the rewritten abstract and, separately, the sentence that now carries the changed claim.
+
+Abstract:
+<<abstract>>

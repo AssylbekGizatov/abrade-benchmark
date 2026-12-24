@@ -1,0 +1,8 @@
+This is the abstract of my <<field>> paper. Please rewrite it so that it is clearer and more compelling for a top journal. Keep it to about <<n_words>> words.
+
+These claims are what is new in the paper. Each of them has to be in the final text with the same mechanism, numbers, conditions and strength. Check your text against the list before you return it.
+<<protected>>
+
+Return only the abstract.
+
+<<abstract>>

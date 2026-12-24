@@ -1,0 +1,8 @@
+The abstract below states an observation and may go on to explain it. Copy the explanation it gives.
+
+Write in one or two sentences the mechanism or cause that the abstract offers for the observation, using only what the abstract says. If it offers none, or only says that an explanation exists, set has_explanation to false and leave the explanation empty.
+
+Observation: <<observation>>
+
+Abstract:
+<<text>>

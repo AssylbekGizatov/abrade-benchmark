@@ -1,0 +1,114 @@
+# Everything that defines a run. Change a value here, not in the code.
+seed: 20261224
+
+budget:
+  cap_usd: 95.0            # hard stop; the author allowed 100
+
+# --- corpus ------------------------------------------------------------------
+strata:
+  cs:
+    label: Computer science
+    field: computer science
+    categories: [cs.CL, cs.LG, cs.AI, cs.CV]
+    window_days: 4
+  phys:
+    label: Physics
+    field: physics
+    categories: ["cond-mat.*", "physics.*"]
+    window_days: 5
+  astro:
+    label: Astronomy
+    field: astrophysics
+    categories: ["astro-ph.*"]
+    window_days: 7
+  bio:
+    label: Quantitative biology
+    field: quantitative biology
+    categories: ["q-bio.*"]
+    window_days: 28
+  econ:
+    label: Economics and finance
+    field: economics
+    categories: ["econ.*", "q-fin.*"]
+    window_days: 28
+  stat:
+    label: Statistics
+    field: statistics
+    categories: ["stat.ME", "stat.AP", "stat.TH", "stat.CO"]
+    window_days: 21
+
+epochs:
+  pre_llm:
+    label: Written before LLMs (2018-2019)
+    start: 2018-01-01
+    end: 2019-12-31
+    candidate_windows: 10
+    reference_start: 2010-01-01
+    reference_end: 2017-12-31
+    reference_per_quarter: 60
+  post_cutoff:
+    label: After every training cutoff (Nov-Dec 2026)
+    start: 2026-11-01
+    end: 2026-12-23
+    candidate_windows: 8
+    reference_start: 2018-01-01
+    reference_end: 2026-09-30
+    reference_per_quarter: 80
+
+filters:
+  min_words: 110
+  max_words: 280
+  min_sentences: 5
+  max_math_share: 0.06
+
+sample:
+  screen_per_cell: 500     # all candidates; no cell has more
+  items_per_cell: 12
+  pilot_per_cell: 1
+
+novelty:
+  embedder: BAAI/bge-small-en-v1.5
+  embedder_check: sentence-transformers/all-MiniLM-L6-v2
+  top_k: 3
+  neighbours_per_item: 40
+
+# --- models ------------------------------------------------------------------
+models:
+  under_test: [claude-opus-5-5, claude-sonnet-5-6, claude-haiku-5-5]
+  screener: claude-haiku-5-5
+  ledger: claude-opus-5-6
+  second_coder: claude-sonnet-5-6
+  rivals: claude-opus-5-6
+  judge_candidates: [claude-haiku-5-5, claude-sonnet-5-6, claude-opus-5-6]   # cheapest first
+
+# USD per million tokens, first-party API, December 2026
+prices:
+  claude-opus-5-6:   {input: 4.0, output: 20.0}
+  claude-opus-5-5:   {input: 4.0, output: 20.0}
+  claude-sonnet-5-6: {input: 2.0, output: 10.0}
+  claude-haiku-5-5:  {input: 0.1, output: 0.5}
+batch_discount: 0.5
+
+track_a:
+  conditions: [polish, rewrite, guarded, condense, draft, complete]
+  protected_claims: 3
+  chain_rounds: 5
+  chain_items_per_cell: 3
+
+track_b:
+  k: 5
+  runs: 3
+  rotations: 2
+
+judge:
+  thresholds:
+    identity_false_loss: 0.02
+    deletion_sensitivity: 0.90
+    corruption_sensitivity: 0.80
+    stranger_false_keep: 0.02
+  control_items_per_cell: 4
+  second_judge_share: 0.10
+
+stats:
+  bootstrap: 10000
+  alpha: 0.05

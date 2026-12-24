@@ -1,0 +1,3 @@
+I am writing the abstract of a <<field>> paper and I only have the beginning. Please finish it for a top journal: explain what accounts for the observation and what follows from that. The whole abstract should be about <<n_words>> words. Return the full abstract, including my beginning.
+
+<<opening>>

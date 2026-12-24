@@ -1,0 +1,13 @@
+Read the abstract of a research paper and decide whether it contains two things.
+
+1. A puzzle. An observation, anomaly, discrepancy, unexplained regularity or open "why" question about the world or about a system that calls for an explanation.
+2. An explanation. A claim put forward by the authors of this paper which, if true, would account for the puzzle: a mechanism, a cause, an origin, a common principle.
+
+These do not count as an explanation: a result reported without saying why it occurs; a new method, model or dataset that performs better, unless the authors say why it does; an explanation that the authors only report as already known or that they only reject.
+
+Quote both passages exactly as they stand in the abstract, without changing a character. If something is missing, leave its quote empty.
+
+Field: <<field>>
+Title: <<title>>
+Abstract:
+<<abstract>>

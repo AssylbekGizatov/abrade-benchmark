@@ -1,0 +1,29 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.key
+
+# verdicts of the judge behind the annotation sheets: rebuilt by annotation/kit.py make
+annotation/key.json
+
+# raw API answers and arXiv feeds: kept locally, the outputs in results/ and data/ are enough for the analysis
+data/cache/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# editors and systems
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+~$*

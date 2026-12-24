@@ -1,0 +1,5 @@
+Field: <<field>>
+Background: <<context>>
+Observation: <<observation>>
+
+What could explain this observation? Give <<k>> different explanations, starting with the one you consider most likely to be right. For each, name the specific mechanism or cause in one or two sentences.

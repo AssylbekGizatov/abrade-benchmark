@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abrade"
+version = "0.1.0"
+description = "ABRADE: a benchmark for novelty loss and machine abduction in human-LLM co-authored research writing"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Assylbek Gizatov" }]
+dependencies = [
+  "anthropic>=2.0",
+  "fastembed>=0.7",
+  "httpx>=0.27",
+  "matplotlib>=3.9",
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "python-dotenv>=1.0",
+  "pyyaml>=6.0",
+  "scipy>=1.14",
+  "statsmodels>=0.14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+notebooks = ["jupyterlab", "ipykernel", "nbclient", "nbformat"]
+paper = ["pypandoc-binary>=1.15", "python-docx>=1.1"]
+
+[tool.setuptools]
+packages = ["abrade"]
+
+[tool.setuptools.package-data]
+abrade = ["prompts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E741"]
