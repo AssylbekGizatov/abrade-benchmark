@@ -318,6 +318,29 @@ def level_kappa(a, b) -> float:
     return kappa([level[x] for x in a], [level[x] for x in b], [0, 1, 2], "linear")
 
 
+def self_preference(both: pd.DataFrame, judge: str, cfg: dict) -> dict | None:
+    """Is the judge more lenient with its own texts than with those of the others?
+
+    `both` holds the retention that the judge (`first`) and a second judge (`second`) gave to the same
+    claims. The result is the lead of the judge over the second judge on its own texts minus the same
+    lead on the texts of the other models. None if the judge is not a model under test.
+    """
+    own = both["model"] == judge
+    if not own.any() or own.all():
+        return None
+    lead = both["first"] - both["second"]
+    columns = {"own": lead.where(own, 0.0), "n_own": own, "others": lead.where(~own, 0.0), "n_others": ~own}
+    per_item = both[["item", "cell"]].assign(**{k: v.astype(float) for k, v in columns.items()})
+    per_item = per_item.groupby(["item", "cell"], sort=False).sum().reset_index()
+
+    def difference(x):
+        total = x.sum(axis=1)
+        return total[:, 0] / total[:, 1] - total[:, 2] / total[:, 3]
+
+    data = per_item[list(columns)].to_numpy(float)
+    return bootstrap(data, per_item["cell"], difference, n=cfg["stats"]["bootstrap"], seed=cfg["seed"])
+
+
 # --- agreement of two coders, with an interval -------------------------------
 def kappa_interval(frame: pd.DataFrame, a: str, b: str, labels, weights, cfg: dict, draws: int = 2000) -> dict:
     """Kappa with a bootstrap over items (claims of one paper are resampled together)."""

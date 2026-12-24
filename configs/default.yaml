@@ -101,6 +101,7 @@ track_b:
   rotations: 2
 
 judge:
+  primary: claude-sonnet-5-6   # the first candidate that passed the controls (python -m abrade qualify)
   thresholds:
     identity_false_loss: 0.02
     deletion_sensitivity: 0.90

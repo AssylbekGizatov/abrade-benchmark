@@ -23,11 +23,15 @@ The questions follow Gebru et al., Datasheets for Datasets, Communications of th
 | `data/items/main.jsonl` | a benchmark item with its claims |
 | `data/items/main_setups.jsonl` | a puzzle set-up |
 | `results/main/texts.jsonl.gz`, `chain.jsonl.gz` | a text written by a model |
-| `results/main/verdicts.jsonl.gz` | a verdict on one claim in one text |
+| `results/main/verdicts.jsonl.gz` | a verdict on one claim in one text, with the kind of change |
+| `results/main/verdicts_original.jsonl.gz` | the same for the original abstract; claims not intact there are left out of the statistics |
+| `results/main/verdicts_second.jsonl.gz` | verdicts of the second judge on a tenth of the texts |
 | `results/main/controls.jsonl.gz`, `control_verdicts.jsonl.gz` | a control text; a verdict on it |
 | `results/main/open.jsonl.gz`, `matches.jsonl.gz` | five explanations; a comparison with the authors' one |
 | `results/main/choices.jsonl.gz` | an answer in the four-option task |
+| `results/main/supplied.jsonl.gz` | the explanation a model wrote where the draft had none |
 | `results/main/novelty.jsonl` | novelty weights of one claim |
+| `results/pilot/` | the same files for the 12 pilot papers, which are not part of the benchmark |
 
 **Sampling.** Random, with a fixed seed, from abstracts submitted in evenly spaced time windows. The sample does not represent arXiv: abstracts without an explicit explanation are left out on purpose. The share that qualifies is in `results/flow_screening.jsonl`.
 

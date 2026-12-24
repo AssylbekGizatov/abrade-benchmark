@@ -15,6 +15,7 @@ import pandas as pd
 
 from .config import DATA, PROMPTS, RESULTS, ROOT, cells, load_config, read_jsonl
 from .metrics import ROLES
+from .text import locate_quote, sentences
 
 NAMES = {
     "claude-opus-5-6": "Claude Opus 5.6",
@@ -67,7 +68,7 @@ def ci_points(r: dict, d: int = 1) -> str:
 
 
 def pval(p: float) -> str:
-    return "< .001" if p < 0.001 else f"{p:.3f}".lstrip("0")
+    return "<\u00a0.001" if p < 0.001 else f"{p:.3f}".lstrip("0")
 
 
 def model(name: str) -> str:
@@ -122,6 +123,7 @@ def counts(split: str = "main") -> dict:
         "ledger_no_abduction": rejected["no abductive claim"],
         "setups_no_puzzle": without["no puzzle without the explanation"],
         "setups_few_rivals": without["fewer than three rivals"],
+        "setups_declined": without["request declined by the model"],
     }
 
 
@@ -218,7 +220,7 @@ def table_judge(f: dict) -> str:
         cell = lambda k, r=r: _sign(f"{100 * r[k]:.1f} [{100 * r[k + '_lo']:.1f}, {100 * r[k + '_hi']:.1f}]")  # noqa: E731
         rows.append(
             [
-                short(r["judge"]),
+                short(r["judge"]).replace(" ", "\u00a0"),
                 cell("identity_false_loss"),
                 cell("deletion_sensitivity"),
                 cell("corruption_sensitivity"),
@@ -292,7 +294,7 @@ def table_models(f: dict) -> str:
         loss = [f["loss"][c, m] for c in ("rewrite", "condense")]
         rows.append(
             [
-                short(m),
+                short(m).replace(" ", "\u00a0"),
                 *(ci({"estimate": r["NL"], "lo": r["NL_lo"], "hi": r["NL_hi"]}, 3) for r in loss),
                 ci(f["chain"]["last_round_by_model"][m]),
                 ci(a["H5"], 3),
@@ -438,6 +440,39 @@ def table_example(f: dict, item: str, name: str, split: str = "main") -> str:
     return pipe(["Claim", "Role", "w", *(k.split()[0] for k in CONDITIONS.values())], rows, "llrllll")
 
 
+KINDS = {
+    "mechanism": "mechanism",
+    "scope": "scope",
+    "quantity": "quantity",
+    "stronger": "more force",
+    "weaker": "less force",
+    "detail": "a specific is gone",
+}
+
+
+def table_damage(f: dict, *keys: str, split: str = "main") -> str:
+    """The authors' sentence beside the sentence of the new text, for chosen claims.
+
+    A key is `<item>|<condition>|<model>#<claim>`. Both sentences are taken from the stored texts, never typed.
+    """
+    texts = {t["tid"]: t["text"] for t in read_jsonl(RESULTS / split / "texts.jsonl.gz")}
+    verdict = {(r["tid"], r["cid"]): r for r in read_jsonl(RESULTS / split / "verdicts.jsonl.gz")}
+    rows = []
+    for key in keys:
+        tid, _, cid = key.partition("#")
+        item, condition, name = tid.split("|")
+        r, paper = verdict[tid, int(cid)], example(item, split)
+        before = sentences(paper["abstract"])[paper["claims"][int(cid) - 1]["sentence"]]
+        place = -1 if r["verdict"] == "lost" else locate_quote(r["quote"], texts[tid])[0]
+        if r["verdict"] != "lost" and place < 0:
+            raise ValueError(f"{key}: the quotation of the judge is not in the text")
+        after = sentences(texts[tid])[place] if place >= 0 else "(not in the text)"
+        kind = f"{r['verdict']}: {KINDS[r['change']]}" if r["change"] in KINDS else r["verdict"]
+        who = f"arXiv:{item}, {CONDITIONS[condition].split()[0]}, {short(name)}"
+        rows.append([before.replace("|", "\\|"), after.replace("|", "\\|"), kind, who])
+    return pipe(["Sentence of the authors", "Sentence of the new text", "Verdict", "Source"], rows, "llll")
+
+
 def prompts() -> str:
     """Every prompt, verbatim, for the appendix."""
     order = [
@@ -484,6 +519,7 @@ def fill(template: str, f: dict, **extra) -> str:
             "table_sample": table_sample,
             "table_roles": table_roles,
             "table_example": table_example,
+            "table_damage": table_damage,
         }.items()
     }
     space = {

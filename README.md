@@ -25,9 +25,9 @@ The paper is in [`paper/`](paper). Every number in it is read from [`results/mai
 
 1. Abstracts are taken from arXiv: 2018-2019, before language models, and November-December 2026, after the training cutoff of every tested model.
 2. Papers that state a puzzle and the authors' own explanation are kept. Each abstract is split into claims. Every claim has a role (background, puzzle, abductive, deductive, inductive, method) and a novelty weight, which is its distance from earlier literature.
-3. Track A: three models polish, rewrite, rewrite with protected claims, draft from notes, and rewrite five times in a row.
+3. Track A: three models polish, rewrite, rewrite with a list of protected claims, shorten to half, draft from notes, and rewrite five times in a row.
 4. Track B: the same models get the puzzle without the explanation. They write five explanations, or choose one of four.
-5. A judge decides for each claim whether it was kept, blurred, altered or lost. The judge is admitted only after it passes controls with known answers.
+5. A judge decides for each claim whether it was kept, blurred, altered or lost, and names the change. The judge is admitted only after it passes controls with known answers.
 
 ## Use it
 

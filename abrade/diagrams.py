@@ -291,7 +291,7 @@ def data_flow(n: dict):
     _ = a, b, judge
 
     c.lane(0, 5.62, 6.3, 0.73, "5  Analysis")
-    stats = c.box(1.66, 5.74, 1.9, 0.48, "Bootstrap, GEE, survival", "unit of analysis: the paper")
+    stats = c.box(1.66, 5.74, 1.9, 0.48, "Bootstrap, GEE, hazard", "unit of analysis: the paper")
     out = c.box(4.0, 5.74, 2.18, 0.48, "summary.json", "every number in this paper", "store")
     c.path([(5.8, 5.36), (5.8, 5.53), (2.61, 5.53), (2.61, 5.74)])
     c.link(stats, out)

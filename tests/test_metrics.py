@@ -1,4 +1,5 @@
 import numpy as np
+import pandas as pd
 import pytest
 
 from abrade.metrics import (
@@ -13,6 +14,7 @@ from abrade.metrics import (
     similarity_to_others,
     vendi_score,
 )
+from abrade.stats import self_preference
 
 
 def unit(x):
@@ -130,3 +132,18 @@ def test_first_damage():
 def test_corrected_accuracy():
     assert corrected_accuracy(0.25, 0.25) == 0
     assert corrected_accuracy(1.0, 0.4) == 1
+
+
+def test_self_preference_of_a_judge():
+    """The judge gives its own texts 0.3 more than the second judge does, and other texts 0.1 more."""
+    rows = [
+        {"item": f"i{i}", "cell": f"c{i % 2}", "model": m, "first": second + lead, "second": second}
+        for i in range(20)
+        for m, lead in (("judge", 0.3), ("other", 0.1), ("third", 0.1))
+        for second in (0.2, 0.6)
+    ]
+    cfg = {"stats": {"bootstrap": 300}, "seed": 1}
+    found = self_preference(pd.DataFrame(rows), "judge", cfg)
+    assert found["estimate"] == pytest.approx(0.2)
+    assert found["lo"] <= 0.2 + 1e-9 and found["hi"] >= 0.2 - 1e-9
+    assert self_preference(pd.DataFrame(rows), "not under test", cfg) is None

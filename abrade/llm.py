@@ -9,6 +9,9 @@ Three things matter more here than convenience.
 * A submitted batch is remembered on disk. If the process dies, the next run collects the
   batch instead of paying for a second one. If the network fails, the client waits for it.
 
+A large stage is sent as several batches, because the answers of one batch arrive over a single
+slow connection.
+
 Several processes may share one cache, so independent stages can run at the same time.
 
 The API key is read from the environment or from a .env file above the working directory.
@@ -22,6 +25,7 @@ import json
 import sqlite3
 import threading
 import time
+from collections import Counter
 from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, replace
@@ -30,7 +34,8 @@ from pathlib import Path
 
 from .config import DATA, RESULTS
 
-BATCH_LIMIT = 5000
+LANES = 4  # batches of one stage that are collected at the same time
+LANE = 300  # requests in a batch before a stage is split
 PATIENCE = 90  # attempts while the network is away, about three hours
 
 
@@ -135,15 +140,17 @@ class Store:
         """Forecast cost of batches that were submitted and not collected yet."""
         return self._run("SELECT COALESCE(SUM(forecast), 0) FROM batches")[0][0]
 
-    def batch(self, tag: str) -> str:
-        rows = self._run("SELECT batch_id FROM batches WHERE tag = ?", tag)
-        return rows[0][0] if rows else ""
+    def batches(self, stage: str | None = None) -> list[str]:
+        """Batches that were submitted and not collected yet, of one stage or of all."""
+        if stage is None:
+            return [r[0] for r in self._run("SELECT batch_id FROM batches")]
+        return [r[0] for r in self._run("SELECT batch_id FROM batches WHERE stage = ?", stage)]
 
-    def remember(self, tag: str, batch_id: str, stage: str, forecast: float) -> None:
-        self._run("INSERT OR REPLACE INTO batches VALUES (?, ?, ?, ?)", tag, batch_id, stage, forecast)
+    def remember(self, batch_id: str, stage: str, forecast: float) -> None:
+        self._run("INSERT OR REPLACE INTO batches VALUES (?, ?, ?, ?)", batch_id, batch_id, stage, forecast)
 
-    def forget(self, tag: str) -> None:
-        self._run("DELETE FROM batches WHERE tag = ?", tag)
+    def forget(self, batch_id: str) -> None:
+        self._run("DELETE FROM batches WHERE batch_id = ?", batch_id)
 
 
 class LLM:
@@ -258,14 +265,23 @@ class LLM:
         )
 
     def _execute(self, jobs: Sequence[Job], stage: str, mode: str) -> None:
-        todo = [j for key, j in {j.key: j for j in jobs}.items() if not self.store.has(key)]
+        by_key = {j.key: j for j in jobs}
+        # whatever an interrupted run has already paid for comes first
+        self._collect_all(self.store.batches(stage), by_key, stage)
+        todo = [j for key, j in by_key.items() if not self.store.has(key)]
         if not todo:
             return
-        if mode == "batch":
-            for i in range(0, len(todo), BATCH_LIMIT):
-                self._run_batch(todo[i : i + BATCH_LIMIT], stage)
-        else:
+        if mode != "batch":
             self._run_sync(todo, stage)
+            return
+        self._guard(todo, True, stage)
+        size, sent = max(LANE, -(-len(todo) // LANES)), []
+        for i in range(0, len(todo), size):
+            part = todo[i : i + size]
+            sent.append(self._submit([{"custom_id": j.key, "params": j.params()} for j in part], stage))
+            self.store.remember(sent[-1], stage, self.forecast(part, True))
+        self.log(f"{stage}: {len(todo)} requests in {len(sent)} batch(es) submitted, forecast ${self.forecast(todo, True):.2f}")
+        self._collect_all(sent, by_key, stage)
 
     def _run_sync(self, jobs: Sequence[Job], stage: str) -> None:
         import anthropic
@@ -291,25 +307,35 @@ class LLM:
             for future in as_completed([pool.submit(one, j) for j in jobs]):
                 future.result()
 
-    def _run_batch(self, jobs: Sequence[Job], stage: str) -> None:
-        by_key = {j.key: j for j in jobs}
-        tag = hashlib.sha256("".join(sorted(by_key)).encode()).hexdigest()[:16]
-        batch_id = self.store.batch(tag)
-        if batch_id:
-            self.log(f"{stage}: collecting batch submitted earlier")
-        else:
-            self._guard(jobs, True, stage)
-            batch_id = self._submit([{"custom_id": k, "params": j.params()} for k, j in by_key.items()], stage)
-            self.store.remember(tag, batch_id, stage, self.forecast(jobs, True))
-            self.log(f"{stage}: batch of {len(jobs)} submitted, forecast ${self.forecast(jobs, True):.2f}")
-        started, wait = time.monotonic(), 10
-        while self._patiently(lambda: self.client.messages.batches.retrieve(batch_id).processing_status, stage) != "ended":
-            time.sleep(wait)
-            wait = min(wait + 5, 45)
-        errors = self._patiently(lambda: self._collect(batch_id, by_key, stage), stage)
-        self.store.forget(tag)
+    def _collect_all(self, batches: Sequence[str], by_key: dict[str, Job], stage: str) -> None:
+        """Wait for batches and store their answers, all at the same time."""
+        if not batches:
+            return
+        started, stop, errors = time.monotonic(), threading.Event(), Counter()
+        with ThreadPoolExecutor(len(batches)) as pool:
+            try:
+                for future in as_completed([pool.submit(self._wait_and_collect, b, by_key, stage, stop) for b in batches]):
+                    errors.update(future.result())
+            except BaseException:
+                stop.set()
+                raise
         minutes = (time.monotonic() - started) / 60
-        self.log(f"{stage}: batch finished in {minutes:.0f} min" + (f", errors {errors}" if errors else ""))
+        self.log(f"{stage}: collected in {minutes:.0f} min" + (f", errors {dict(errors)}" if errors else ""))
+
+    def _wait_and_collect(self, batch_id: str, by_key: dict[str, Job], stage: str, stop: threading.Event) -> dict[str, int]:
+        import anthropic
+
+        wait, errors = 10, {}
+        try:
+            while self._patiently(lambda: self.client.messages.batches.retrieve(batch_id).processing_status, stage) != "ended":
+                if stop.wait(wait):
+                    return {}
+                wait = min(wait + 5, 45)
+            errors = self._patiently(lambda: self._collect(batch_id, by_key, stage), stage)
+        except anthropic.NotFoundError:  # results are kept for 29 days
+            self.log(f"{stage}: batch {batch_id} is no longer there")
+        self.store.forget(batch_id)
+        return errors
 
     def _collect(self, batch_id: str, by_key: dict[str, Job], stage: str) -> dict[str, int]:
         """Store every answer of a finished batch. Safe to repeat: stored answers are skipped."""
@@ -337,9 +363,10 @@ class LLM:
             except Exception as exc:
                 self._wait(exc, attempt, stage)
             recent = self._patiently(lambda: self.client.messages.batches.list(limit=20).data, stage)
+            known = set(self.store.batches())  # a batch of the same size that was sent just before
             for b in recent:
                 size = sum(getattr(b.request_counts, k) for k in ("processing", "succeeded", "errored", "canceled", "expired"))
-                if b.created_at >= since and size == len(requests):
+                if b.created_at >= since and size == len(requests) and b.id not in known:
                     self.log(f"{stage}: the batch had arrived")
                     return b.id
         raise ConnectionError(f"{stage}: no connection")

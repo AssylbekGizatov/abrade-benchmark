@@ -248,7 +248,7 @@ def setups(cfg: dict, llm: LLM, split: str, mode: str = "batch") -> None:
 
     The rivals are written without sight of the authors' explanation, and all four options are put
     into the same form by a call that does not know which one is the authors'. Rivals written
-    around the authors' explanation give it away: see the deviation log of the pre-analysis plan.
+    around the authors' explanation give it away: see section 10 of the pre-analysis plan.
     """
     items = read_jsonl(items_path(split))
     field = lambda it: cfg["strata"][it["stratum"]]["field"]  # noqa: E731
@@ -271,7 +271,7 @@ def setups(cfg: dict, llm: LLM, split: str, mode: str = "batch") -> None:
     ]
     answers, reason = llm.run(jobs, f"setup-{split}", mode), {}
     first = {iid: a["data"] for iid, a in answers.items() if a.get("ok") and a["data"]["usable"]}
-    chosen = _rivals(cfg, llm, [it for it in items if it["id"] in first], first, split, mode)
+    chosen, written = _rivals(cfg, llm, [it for it in items if it["id"] in first], first, split, mode)
     order = {iid: shuffled(cfg, range(4), "level", iid) for iid in chosen}
     jobs = [
         Job(
@@ -292,7 +292,11 @@ def setups(cfg: dict, llm: LLM, split: str, mode: str = "batch") -> None:
     for it in items:
         iid = it["id"]
         ok = iid in chosen and level[iid].get("ok")
-        reason[iid] = "" if ok else "no puzzle without the explanation" if iid not in first else "fewer than three rivals"
+        reason[iid] = ""
+        if not ok:
+            reason[iid] = "fewer than three rivals" if written.get(iid) else "request declined by the model"
+            if iid not in first:
+                reason[iid] = "no puzzle without the explanation"
         if ok:
             options = [""] * 4
             for shown, original in enumerate(order[iid], 1):
@@ -314,8 +318,8 @@ def setups(cfg: dict, llm: LLM, split: str, mode: str = "batch") -> None:
     llm.log(f"setup-{split}: {len(rows)} of {len(items)} items usable for the abduction track")
 
 
-def _rivals(cfg: dict, llm: LLM, items: list[dict], first: dict, split: str, mode: str) -> dict[str, list[str]]:
-    """Three explanations per item that account for the observation and are not the authors'.
+def _rivals(cfg: dict, llm: LLM, items: list[dict], first: dict, split: str, mode: str) -> tuple[dict, dict]:
+    """Three explanations per item that account for the observation and are not the authors', and all that were written.
 
     Where the first list repeats the authors' idea too often, more are asked for. Leaving such
     papers out would keep only the puzzles whose explanation is hard to find.
@@ -349,7 +353,7 @@ def _rivals(cfg: dict, llm: LLM, items: list[dict], first: dict, split: str, mod
             fit.sort(key=lambda i: (found[i]["accounts"] != "yes", i))
             chosen[iid] = (chosen[iid] + [texts[i - 1] for i in fit])[:3]
             written[iid] += texts
-    return {iid: texts for iid, texts in chosen.items() if len(texts) == 3}
+    return {iid: texts for iid, texts in chosen.items() if len(texts) == 3}, written
 
 
 # --- 4. co-authoring ---------------------------------------------------------

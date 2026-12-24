@@ -57,24 +57,30 @@ def reference_sentences(rows: list[dict]) -> list[str]:
     return [s for r in rows for s in [r["title"], *sentences(r["abstract"])] if len(s) > 25]
 
 
-def compute(cfg: dict, split: str, log=print) -> None:
-    """One row per claim with the main weight and two alternatives for the sensitivity analysis."""
+def compute(cfg: dict, split: str, log=print, second: bool = True) -> None:
+    """One row per claim with the main weight and two alternatives for the sensitivity analysis.
+
+    Without the second embedding model the main weight is the same and the run is much shorter. That
+    is enough for the co-authoring stage; the statistics need the full run.
+    """
     items = read_jsonl(DATA / "items" / f"{split}.jsonl")
     near = {r["item"]: r["neighbours"] for r in read_jsonl(DATA / "reference" / f"neighbours_{split}.jsonl.gz")}
-    main, check = Embedder(cfg["novelty"]["embedder"]), Embedder(cfg["novelty"]["embedder_check"])
+    models = {"w": Embedder(cfg["novelty"]["embedder"])}
+    if second:
+        models["w_check"] = Embedder(cfg["novelty"]["embedder_check"])
     k, rows = cfg["novelty"]["top_k"], []
     for cell in dict.fromkeys((it["epoch"], it["stratum"]) for it in items):
         field = load_reference(*cell)
         field_sents = reference_sentences(field)
         field_pairs = set().union(*(content_bigrams(r["abstract"]) for r in field))
         tag = "ref-" + "-".join(cell)
-        field_main, field_check = main(field_sents, tag), check(field_sents, tag + "-check")
+        base = {name: model(field_sents, tag + "-check" * (name == "w_check")) for name, model in models.items()}
         for it in (i for i in items if (i["epoch"], i["stratum"]) == cell):
             claims = [c["text"] for c in it["claims"]]
             near_sents = reference_sentences(near.get(it["id"], []))
             own = {}
-            for name, model, base in (("w", main, field_main), ("w_check", check, field_check)):
-                ref = np.vstack([base, model(near_sents)]) if near_sents else base
+            for name, model in models.items():
+                ref = np.vstack([base[name], model(near_sents)]) if near_sents else base[name]
                 own[name] = novelty_weights(model(claims), ref, k)
             pairs = field_pairs.union(*(content_bigrams(n["abstract"]) for n in near.get(it["id"], [])))
             for i, c in enumerate(it["claims"]):
@@ -82,8 +88,7 @@ def compute(cfg: dict, split: str, log=print) -> None:
                     {
                         "item": it["id"],
                         "cid": c["cid"],
-                        "w": round(float(own["w"][i]), 5),
-                        "w_check": round(float(own["w_check"][i]), 5),
+                        **{name: round(float(w[i]), 5) for name, w in own.items()},
                         "w_lex": round(lexical_novelty(content_bigrams(c["text"]), pairs), 5),
                     }
                 )

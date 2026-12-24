@@ -4,6 +4,8 @@ import json
 from datetime import UTC, datetime
 from types import SimpleNamespace as NS
 
+import anthropic
+import httpx
 import pytest
 
 from abrade.llm import LLM, BudgetExceeded, Job, schema
@@ -147,6 +149,53 @@ def test_network_faults_are_waited_out_and_nothing_is_paid_twice(tmp_path, monke
     assert client.batches_made == 1 and all(r["ok"] for r in out.values())
     assert faults == {"submit": 0, "look": 0, "read": 0}
     assert len(llm.store.payments()) == 4
+
+
+def test_interruption_while_collecting_does_not_pay_twice(tmp_path):
+    client = FakeClient()
+    read = client.messages.batches.results
+
+    def cut_off(batch_id):
+        yield next(iter(read(batch_id)))
+        raise KeyboardInterrupt
+
+    client.messages.batches.results = cut_off
+    with pytest.raises(KeyboardInterrupt):
+        make(tmp_path, client).run(jobs(5), "s", "batch")
+    client.messages.batches.results = read
+    llm = make(tmp_path, client)
+    assert all(r["ok"] for r in llm.run(jobs(5), "s", "batch").values())
+    assert client.batches_made == 1 and len(llm.store.payments()) == 5 and not llm.store.batches()
+
+
+def test_a_large_stage_is_split_and_a_lost_reply_finds_its_own_batch(tmp_path, monkeypatch):
+    monkeypatch.setattr("abrade.llm.time.sleep", lambda _: None)
+    monkeypatch.setattr("abrade.llm.LANE", 2)
+    client = FakeClient(lambda p: message(p["messages"][0]["content"].upper()))
+    submit = client.messages.batches.create
+
+    def lost_answer(requests):
+        batch = submit(requests)
+        if client.batches_made == 3:  # one of four batches of equal size arrives, its reply does not
+            raise ConnectionResetError
+        return batch
+
+    client.messages.batches.create = lost_answer
+    llm = make(tmp_path, client)
+    out = llm.run(jobs(8), "s", "batch")
+    assert [out[f"j{i}"]["text"] for i in range(8)] == [f"QUESTION {i}" for i in range(8)]
+    assert client.batches_made == 4 and len(llm.store.payments()) == 8 and not llm.store.batches()
+
+
+def test_a_batch_that_is_gone_is_forgotten(tmp_path):
+    gone = anthropic.NotFoundError("gone", response=httpx.Response(404, request=httpx.Request("GET", "http://x")), body=None)
+    client = FakeClient()
+    llm = make(tmp_path, client)
+    llm.store.remember("old", "s", 0.1)
+    look = client.messages.batches.retrieve
+    client.messages.batches.retrieve = lambda b: (_ for _ in ()).throw(gone) if b == "old" else look(b)
+    assert all(r["ok"] for r in llm.run(jobs(2), "s", "batch").values())
+    assert not llm.store.batches()
 
 
 def test_a_real_error_is_not_waited_out(tmp_path):

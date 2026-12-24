@@ -107,12 +107,15 @@ def judge(split: str, cfg: dict) -> dict:
         both["la"], both["lb"] = both["verdict_a"].map(level), both["verdict_b"].map(level)
         both["model"] = both["tid"].str.split("|").str[2]
         both["first"], both["second"] = both["verdict_a"].map(RETENTION), both["verdict_b"].map(RETENTION)
+        both = both.merge(tables.items(split)[["item", "cell"]], on="item")
         out["second_judge"] = {
             "claims": len(both),
             "share_equal": float((both["verdict_a"] == both["verdict_b"]).mean()),
             "kappa": stats.kappa_interval(both, "la", "lb", [0, 1, 2], "linear", cfg),
             # a judge that favours its own texts would be more lenient than the other on one row only
             "retention_by_model": both.groupby("model")[["first", "second"]].mean().to_dict("index"),
+            "self_preference": stats.self_preference(both, cfg["judge"].get("primary", ""), cfg),
+            "texts": int(both["tid"].nunique()),
         }
     return out
 
