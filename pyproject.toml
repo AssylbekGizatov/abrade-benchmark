@@ -28,6 +28,9 @@ dev = ["pytest>=8", "ruff>=0.8"]
 notebooks = ["jupyterlab", "ipykernel", "nbclient", "nbformat"]
 paper = ["pypandoc-binary>=1.15", "python-docx>=1.1"]
 
+[project.urls]
+Repository = "https://github.com/AssylbekGizatov/abrade-benchmark"
+
 [tool.setuptools]
 packages = ["abrade"]
 

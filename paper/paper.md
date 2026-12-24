@@ -426,7 +426,7 @@ Three steps come next. People have to check the verdicts, and the kit for this i
 
 # Statements {-}
 
-**Data and code.** The items, claims, generated texts, verdicts, notebooks and code are available in the repository that accompanies this paper. The statistics can be reproduced from the stored outputs without access to a model. Abstracts are arXiv metadata, released by arXiv under CC0 1.0.
+**Data and code.** The items, claims, generated texts, verdicts, notebooks and code are available at <https://github.com/AssylbekGizatov/abrade-benchmark>. The statistics can be reproduced from the stored outputs without access to a model. Abstracts are arXiv metadata, released by arXiv under CC0 1.0.
 
 **Use of artificial intelligence.** Claude models are the object of this study and also its instruments: they screened abstracts, extracted claims, assigned roles, built the puzzle set-ups and controls, and judged the texts, as described in the methods. The study design, the code, the analysis and the draft of this text were prepared with Claude Code (Claude Opus 5.6, Anthropic) on the assignment of the author, who set the topic, the title, the scope and the budget and is responsible for the content. Where the paper says that texts or set-ups were read, they were read by this system. The procedures for design, statistics and hypothesis formulation follow Scientific Agent Skills [@kassis2026].
 

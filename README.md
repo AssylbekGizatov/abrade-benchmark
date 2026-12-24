@@ -65,6 +65,8 @@ The paper is in [`paper/`](paper). Every number in it is read from [`results/mai
 Python 3.11 or newer.
 
 ```
+git clone https://github.com/AssylbekGizatov/abrade-benchmark
+cd abrade-benchmark
 pip install -e .
 cp .env.example .env        # put your Anthropic API key there
 ```
