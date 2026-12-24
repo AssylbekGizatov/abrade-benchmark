@@ -1,0 +1,81 @@
+{"id": "1808.04873", "epoch": "pre_llm", "stratum": "cs", "reason": "no abductive claim"}
+{"id": "1903.07799", "epoch": "pre_llm", "stratum": "cs", "reason": "no abductive claim"}
+{"id": "1805.07663", "epoch": "pre_llm", "stratum": "cs", "reason": "no abductive claim"}
+{"id": "1906.03832", "epoch": "pre_llm", "stratum": "phys", "reason": "no abductive claim"}
+{"id": "1908.07612", "epoch": "pre_llm", "stratum": "phys", "reason": "no abductive claim"}
+{"id": "1806.08158", "epoch": "pre_llm", "stratum": "astro", "reason": "no abductive claim"}
+{"id": "1907.10304", "epoch": "pre_llm", "stratum": "astro", "reason": "no abductive claim"}
+{"id": "1901.07963", "epoch": "pre_llm", "stratum": "bio", "reason": "no abductive claim"}
+{"id": "1808.09104", "epoch": "pre_llm", "stratum": "bio", "reason": "no abductive claim"}
+{"id": "1801.04824", "epoch": "pre_llm", "stratum": "bio", "reason": "no abductive claim"}
+{"id": "1801.03707", "epoch": "pre_llm", "stratum": "bio", "reason": "passage not found in abstract"}
+{"id": "1907.06486", "epoch": "pre_llm", "stratum": "bio", "reason": "claim count outside 5-16"}
+{"id": "1906.03558", "epoch": "pre_llm", "stratum": "econ", "reason": "no abductive claim"}
+{"id": "1804.06721", "epoch": "pre_llm", "stratum": "econ", "reason": "no abductive claim"}
+{"id": "1904.10182", "epoch": "pre_llm", "stratum": "econ", "reason": "no abductive claim"}
+{"id": "1801.10583", "epoch": "pre_llm", "stratum": "econ", "reason": "no abductive claim"}
+{"id": "1906.04631", "epoch": "pre_llm", "stratum": "econ", "reason": "no abductive claim"}
+{"id": "1911.04729", "epoch": "pre_llm", "stratum": "econ", "reason": "no abductive claim"}
+{"id": "1807.07536", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "1907.02447", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "1807.09299", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "1901.03791", "epoch": "pre_llm", "stratum": "stat", "reason": "no deductive or inductive claim"}
+{"id": "1809.03878", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "1907.02764", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "1804.03185", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "1907.03933", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "1908.07100", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "1807.08925", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "1802.08622", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "1908.08596", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "1807.03292", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "2611.11724", "epoch": "post_cutoff", "stratum": "cs", "reason": "no abductive claim"}
+{"id": "2612.31822", "epoch": "post_cutoff", "stratum": "cs", "reason": "claim count outside 5-16"}
+{"id": "2611.39240", "epoch": "post_cutoff", "stratum": "cs", "reason": "no abductive claim"}
+{"id": "2612.08448", "epoch": "post_cutoff", "stratum": "cs", "reason": "no abductive claim"}
+{"id": "2611.11726", "epoch": "post_cutoff", "stratum": "cs", "reason": "no abductive claim"}
+{"id": "2612.31930", "epoch": "post_cutoff", "stratum": "cs", "reason": "no abductive claim"}
+{"id": "2611.02478", "epoch": "post_cutoff", "stratum": "cs", "reason": "no abductive claim"}
+{"id": "2612.19125", "epoch": "post_cutoff", "stratum": "cs", "reason": "no abductive claim"}
+{"id": "2612.15956", "epoch": "post_cutoff", "stratum": "cs", "reason": "no abductive claim"}
+{"id": "2611.20801", "epoch": "post_cutoff", "stratum": "phys", "reason": "claim count outside 5-16"}
+{"id": "2612.16105", "epoch": "post_cutoff", "stratum": "phys", "reason": "claim count outside 5-16"}
+{"id": "2612.17662", "epoch": "post_cutoff", "stratum": "astro", "reason": "claim count outside 5-16"}
+{"id": "2611.12138", "epoch": "post_cutoff", "stratum": "astro", "reason": "claim count outside 5-16"}
+{"id": "2612.06151", "epoch": "post_cutoff", "stratum": "astro", "reason": "no abductive claim"}
+{"id": "2611.12540", "epoch": "post_cutoff", "stratum": "astro", "reason": "no abductive claim"}
+{"id": "2612.18157", "epoch": "post_cutoff", "stratum": "bio", "reason": "no abductive claim"}
+{"id": "2612.00566", "epoch": "post_cutoff", "stratum": "bio", "reason": "claim count outside 5-16"}
+{"id": "2611.09647", "epoch": "post_cutoff", "stratum": "bio", "reason": "claim count outside 5-16"}
+{"id": "2612.34580", "epoch": "post_cutoff", "stratum": "bio", "reason": "no abductive claim"}
+{"id": "2612.29661", "epoch": "post_cutoff", "stratum": "bio", "reason": "claim count outside 5-16"}
+{"id": "2612.17899", "epoch": "post_cutoff", "stratum": "bio", "reason": "no abductive claim"}
+{"id": "2612.38182", "epoch": "post_cutoff", "stratum": "bio", "reason": "no abductive claim"}
+{"id": "2611.23495", "epoch": "post_cutoff", "stratum": "econ", "reason": "no abductive claim"}
+{"id": "2612.10055", "epoch": "post_cutoff", "stratum": "econ", "reason": "no abductive claim"}
+{"id": "2611.33916", "epoch": "post_cutoff", "stratum": "econ", "reason": "no abductive claim"}
+{"id": "2611.31518", "epoch": "post_cutoff", "stratum": "econ", "reason": "no abductive claim"}
+{"id": "2611.05692", "epoch": "post_cutoff", "stratum": "econ", "reason": "claim count outside 5-16"}
+{"id": "2611.22289", "epoch": "post_cutoff", "stratum": "econ", "reason": "claim count outside 5-16"}
+{"id": "2612.31648", "epoch": "post_cutoff", "stratum": "econ", "reason": "no abductive claim"}
+{"id": "2612.06848", "epoch": "post_cutoff", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "2612.08074", "epoch": "post_cutoff", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "2612.17891", "epoch": "post_cutoff", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "2612.34117", "epoch": "post_cutoff", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "2612.10047", "epoch": "post_cutoff", "stratum": "stat", "reason": "claim count outside 5-16"}
+{"id": "2611.03337", "epoch": "post_cutoff", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "2612.32504", "epoch": "post_cutoff", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "2612.06823", "epoch": "post_cutoff", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "2611.24555", "epoch": "post_cutoff", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "2611.22276", "epoch": "post_cutoff", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "1903.08008", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "1808.10563", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "1802.07807", "epoch": "pre_llm", "stratum": "stat", "reason": "no deductive or inductive claim"}
+{"id": "1802.05342", "epoch": "pre_llm", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "2611.29960", "epoch": "post_cutoff", "stratum": "cs", "reason": "claim count outside 5-16"}
+{"id": "2611.39483", "epoch": "post_cutoff", "stratum": "cs", "reason": "no abductive claim"}
+{"id": "2612.16932", "epoch": "post_cutoff", "stratum": "stat", "reason": "claim count outside 5-16"}
+{"id": "2611.33585", "epoch": "post_cutoff", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "2611.10955", "epoch": "post_cutoff", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "2612.16043", "epoch": "post_cutoff", "stratum": "stat", "reason": "no abductive claim"}
+{"id": "2612.18842", "epoch": "post_cutoff", "stratum": "stat", "reason": "no abductive claim"}
