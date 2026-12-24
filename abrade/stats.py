@@ -95,6 +95,23 @@ def creative_gap(abduction: pd.DataFrame, cfg: dict) -> dict:
     }
 
 
+def creative_gap_by_model(abduction: pd.DataFrame, cfg: dict) -> dict:
+    """The contrast of H3 with every model corrected on its own; the three values are averaged afterwards."""
+    names = ["full", "blind", "top1"]
+    wide = abduction.pivot_table(index=["item", "cell"], columns="model", values=names)[names].reset_index()
+    data, k = wide[names].to_numpy(float), abduction["model"].nunique()
+
+    def parts(x):
+        m = np.nanmean(x, axis=1)
+        return (m[:, :k] - m[:, k : 2 * k]) / (1 - m[:, k : 2 * k]), m[:, 2 * k :]
+
+    run = lambda f: bootstrap(data, wide["cell"], f, n=cfg["stats"]["bootstrap"], seed=cfg["seed"])  # noqa: E731
+    return {
+        "gap": run(lambda x: np.mean(parts(x)[0] - parts(x)[1], axis=1)),
+        "selective_corrected": run(lambda x: np.mean(parts(x)[0], axis=1)),
+    }
+
+
 def group_contrast(values, group, cells, cfg: dict) -> dict:
     """Mean over the items of a group minus the mean over the other items."""
     data = np.column_stack([np.asarray(values, float), np.asarray(group, float)])

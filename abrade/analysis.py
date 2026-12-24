@@ -23,7 +23,9 @@ OWN = ("abductive", "deductive", "inductive")  # what the authors claim as their
 # --- sample and measurement --------------------------------------------------
 def sample(split: str) -> dict:
     it, cl = tables.items(split), tables.claims(split)
+    it = it.assign(n_claims=it["item"].map(cl.groupby("item").size()))
     return {
+        "by_epoch": it.groupby("epoch")[["n_claims", "words_original"]].mean().to_dict("index"),
         "items": len(it),
         "claims": len(cl),
         "cells": it.groupby("cell").size().to_dict(),
@@ -52,6 +54,7 @@ def weight_validity(split: str, cfg: dict) -> dict:
     out = {
         "mean_by_role": cl.groupby("role")[["w", "w_check", "w_lex"]].mean().to_dict("index"),
         "spearman": cl[["w", "w_check", "w_lex"]].corr("spearman").to_dict(),
+        "in_sd": {},
     }
     for name in ("w", "w_check", "w_lex"):
         gap = (
@@ -59,6 +62,9 @@ def weight_validity(split: str, cfg: dict) -> dict:
         )
         gap = gap.dropna().reset_index()
         out[f"own_minus_background_{name}"] = stats.interval(gap[name], gap["cell"], cfg)
+        inside = cl[name] - cl.groupby("item")[name].transform("mean")
+        spread = np.sqrt((inside**2).sum() / (len(cl) - cl["item"].nunique()))
+        out["in_sd"][name] = float(gap[name].mean() / spread)
     return out
 
 
@@ -91,11 +97,30 @@ def unmeasurable(split: str, cfg: dict) -> dict:
     }
 
 
+# How a judge should name each kind of change that was planted in the corruption control. The request
+# for "quantity" was to change a number, a quantity or a condition, and the judge calls a condition scope.
+PLANTED = {
+    "cause": {"mechanism"},
+    "direction": {"quantity"},
+    "quantity": {"quantity", "scope"},
+    "strength": {"stronger", "weaker"},
+}
+
+
 def judge(split: str, cfg: dict) -> dict:
     controls = tables.control_table(split)
+    planted = controls[
+        (controls["control"] == "corruption") & controls["should_change"] & (controls["judge"] == cfg["judge"].get("primary"))
+    ]
+    named = [change in PLANTED.get(kind, ()) for kind, change in zip(planted["kind"], planted["change"], strict=True)]
     out = {
         "table": stats.judge_quality(controls, cfg).to_dict("records"),
         "by_role": stats.judge_by_role(controls).to_dict("records"),
+        "kind_named": {
+            "right": sum(named),
+            "of": len(named),
+            "table": pd.crosstab(planted["kind"], planted["change"]).to_dict("index"),
+        },
     }
     second = RESULTS / split / "verdicts_second.jsonl.gz"
     if second.exists():
@@ -143,6 +168,30 @@ def confirmatory(split: str, cfg: dict) -> dict:
     out["H5"] = ledger
     for k, p in holm({k: r["p"] for k, r in out.items()}).items():
         out[k]["p_holm"] = p
+    return out
+
+
+def premium_scale(split: str, tests: dict) -> dict:
+    """The novelty premium in plain terms: how much more often may the most novel third of the claims be damaged?"""
+    v = tables.verdicts(split)
+    weights = [g["w"].to_numpy() for _, g in v.drop_duplicates(["item", "cid"]).groupby("item")]
+    novel = [pd.Series(w).rank(pct=True).to_numpy() > 2 / 3 for w in weights]
+
+    def premium(ratio: float, loss: float) -> float:
+        out = []
+        for w, top in zip(weights, novel, strict=True):
+            damage = np.where(top, ratio, 1.0)
+            damage *= loss / damage.mean()
+            out.append((w * damage).sum() / w.sum() - damage.mean())
+        return float(np.mean(out))
+
+    out, ratios = {}, np.arange(0.2, 4.01, 0.02)
+    m = tables.text_metrics(v)
+    for h, condition in (("H1a", "rewrite"), ("H1b", "condense")):
+        loss = stats.over_models(m[m["condition"] == condition], "CL")["CL"].mean()
+        values = [premium(r, loss) for r in ratios]
+        lo, hi = (float(np.interp(tests[h][k], values, ratios)) for k in ("lo", "hi"))
+        out[condition] = {"if_twice": premium(2.0, loss), "ratio_lo": lo, "ratio_hi": hi}
     return out
 
 
@@ -260,6 +309,13 @@ def secondary(split: str, cfg: dict) -> dict:
     guarded, plain = (texts[texts["condition"] == c]["NL"] for c in ("guarded", "rewrite"))
     pair = (guarded - plain).dropna().rename("difference").reset_index()
     out["ledger_on_NL"] = stats.mean_interval(pair, "difference", cfg)
+    out["listed"] = {}
+    for name, flag in (("protected", True), ("other", False)):
+        d = v[(v["is_protected"] == flag) & v["condition"].isin(["rewrite", "guarded"])]
+        share = d.groupby(["condition", "item", "cell", "model"])["kept"].mean().reset_index()
+        out["listed"][name] = {c: stats.mean_interval(g, "kept", cfg) for c, g in share.groupby("condition")}
+        out["listed"][name] |= {"damaged": int((d.loc[d["condition"] == "guarded", "kept"] == 0).sum())}
+        out["listed"][name] |= {"verdicts": int((d["condition"] == "guarded").sum())}
     return out
 
 
@@ -315,7 +371,12 @@ def chain(split: str, cfg: dict) -> dict:
 # --- machine abduction -------------------------------------------------------
 def abduction(split: str, cfg: dict) -> dict:
     ab = tables.abduction(split)
-    out = {"all": stats.creative_gap(ab, cfg), "by_model": {}, "by_epoch": {}}
+    out = {
+        "all": stats.creative_gap(ab, cfg),
+        "mean_of_models": stats.creative_gap_by_model(ab, cfg),
+        "by_model": {},
+        "by_epoch": {},
+    }
     for model in cfg["models"]["under_test"]:
         out["by_model"][model] = stats.creative_gap(ab[ab["model"] == model], cfg)
     for epoch in cfg["epochs"]:
@@ -376,10 +437,10 @@ def homogenisation(split: str, cfg: dict, embedder) -> dict:
             new, old = vectors[part.index], base[[index[i] for i in part["item"]]]
             if len(part) < 3:
                 continue
-            gain = similarity_to_others(new) - similarity_to_others(old)
+            before, after = similarity_to_others(old), similarity_to_others(new)
             rows += [
-                {"item": i, "cell": cell, "model": model, "condition": condition, "gain": float(x)}
-                for i, x in zip(part["item"], gain, strict=True)
+                {"item": i, "cell": cell, "model": model, "condition": condition, "before": float(x), "gain": float(y - x)}
+                for i, x, y in zip(part["item"], before, after, strict=True)
             ]
             vendi.append(
                 {"cell": cell, "condition": condition, "model": model, "original": vendi_score(old), "text": vendi_score(new)}
@@ -387,6 +448,7 @@ def homogenisation(split: str, cfg: dict, embedder) -> dict:
     rows, vendi = pd.DataFrame(rows), pd.DataFrame(vendi)
     vendi["ratio"] = vendi["text"] / vendi["original"]
     return {
+        "similarity_before": float(rows.drop_duplicates("item")["before"].mean()),
         "similarity_gain": {c: stats.mean_interval(g, "gain", cfg) for c, g in rows.groupby("condition")},
         "similarity_gain_by_model": {
             f"{c}|{m}": stats.mean_interval(g, "gain", cfg) for (c, m), g in rows.groupby(["condition", "model"])
@@ -484,6 +546,7 @@ def run(cfg: dict, split: str = "main", embedder=None, log=print) -> dict:
         "weights": lambda: weight_validity(split, cfg),
         "judge": lambda: judge(split, cfg),
         "confirmatory": lambda: confirmatory(split, cfg),
+        "premium_scale": lambda: premium_scale(split, out["confirmatory"]),
         "loss": lambda: loss_table(split, cfg),
         "unmeasurable": lambda: unmeasurable(split, cfg),
         "verdict_shares": lambda: verdict_shares(split),

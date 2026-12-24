@@ -246,7 +246,7 @@ def data_flow(n: dict):
     ledger = c.box(4.98, 1.86, 1.2, 0.62, "Claim ledger", "claims, passages, roles", "model")
     items = c.box(3.06, 1.76, 1.5, 0.52, f"{n['items']} papers", f"{n['claims']:,} claims", "store")
     weights = c.box(1.5, 2.34, 1.18, 0.5, "Novelty weights", "local embeddings")
-    setups = c.box(1.5, 1.72, 1.18, 0.5, "Puzzle set-ups", f"{n['setups']} usable", "model")
+    setups = c.box(1.5, 1.72, 1.18, 0.5, "Puzzle set-ups", f"{n['setups']} usable,\nleak check", "model")
     coder = c.box(0.12, 1.72, 1.0, 0.5, "Second coder", "roles, blind", "model")
     c.link(screen, ledger, "bottom", "top")
     c.link(ledger, items, "left", "right")
@@ -350,9 +350,9 @@ def draw_all(cfg: dict, split: str = "main", log=print) -> None:
         "fig2_data_flow": lambda: data_flow(report.counts(split)),
         "fig3_user_flow": user_flow,
         "fig4_verdicts": lambda: figures.verdict_shares(summary),
-        "fig5_roles_novelty": lambda: figures.roles_and_novelty(summary),
-        "fig6_damage": lambda: figures.damage(summary),
-        "fig7_effects": lambda: figures.effects(summary),
+        "fig5_effects": lambda: figures.effects(summary),
+        "fig6_roles_novelty": lambda: figures.roles_and_novelty(summary),
+        "fig7_damage": lambda: figures.damage(summary),
         "fig8_chain": lambda: figures.chain_curves(summary),
         "fig9_abduction": lambda: figures.abduction_gap(summary),
         "fig10_marker_years": lambda: figures.marker_years(years),

@@ -13,7 +13,7 @@ import pandas as pd
 
 from . import stats, tables
 from .config import DATA, RESULTS, read_jsonl
-from .text import sentences
+from .text import sentences, word_count
 
 # the ten words that Jang, Lee and Choi (2026, section 4.5) count as hedges, with their inflected forms
 HEDGE = re.compile(
@@ -50,6 +50,7 @@ def hedging(split: str, cfg: dict) -> dict:
             "gap_plain_claims": stats.mean_interval(stats.role_gap(d[d["hedged"] == 0]), "gap", cfg),
             "gap_stronger_forgiven": stats.mean_interval(stats.role_gap(d.assign(verdict=d["forgiven"])), "gap", cfg),
         }
+    out["per_1000"] = hedge_rate(split, cfg)
     first = cfg["models"]["under_test"][0]
     fit = stats.retention_model(v, first, ("hedged",))
     out["model"] = {
@@ -60,6 +61,23 @@ def hedging(split: str, cfg: dict) -> dict:
     return out
 
 
+def hedge_rate(split: str, cfg: dict) -> dict:
+    """The same words counted in whole texts, before and after. No judge is involved."""
+    rate = lambda text: 1000 * len(HEDGE.findall(text)) / word_count(text)  # noqa: E731
+    before = tables.items(split).set_index("item")[["cell", "abstract"]]
+    rows = []
+    for t in read_jsonl(RESULTS / split / "texts.jsonl.gz"):
+        item, condition, model = t["tid"].split("|")
+        if condition in tables.CONDITIONS:
+            old, new = rate(before.loc[item, "abstract"]), rate(split_note(t["text"])[0])
+            cell = before.loc[item, "cell"]
+            rows.append({"item": item, "cell": cell, "model": model, "condition": condition, "before": old, "change": new - old})
+    d = pd.DataFrame(rows)
+    return {"before": stats.mean_interval(d, "before", cfg)} | {
+        c: stats.mean_interval(g, "change", cfg) for c, g in d.groupby("condition")
+    }
+
+
 def _rate(d: pd.DataFrame, value: str, cfg: dict) -> dict:
     return stats.mean_interval(d.groupby(["item", "cell", "model"])[value].mean().reset_index(), value, cfg)
 
@@ -68,6 +86,23 @@ def _within(d: pd.DataFrame, value: str, cfg: dict) -> dict:
     """Hedged minus plain claims of the same text."""
     t = d.groupby(["item", "cell", "model", "hedged"])[value].mean().unstack("hedged").dropna()
     return stats.mean_interval((t[1.0] - t[0.0]).rename("difference").reset_index(), "difference", cfg)
+
+
+# --- new explanations against familiar ones ----------------------------------
+def novelty_by_group(split: str, cfg: dict) -> dict:
+    """Does the novelty of a claim matter more if the claim is an explanation? The conditions of H4, three weights."""
+    v, c = tables.verdicts(split), tables.claims(split)
+    v = v[v["condition"].isin(stats.UNPROTECTED)].assign(length10=lambda d: d["length"] / 10)
+    reference = {"condition": "polish", "model": cfg["models"]["under_test"][0], "epoch": "pre_llm", "stratum": "cs"}
+    out = {}
+    for weight in ("w", "w_check", "w_lex"):
+        rank = c.assign(rank=c.groupby("cell")[weight].rank(pct=True))[["item", "cid", "rank"]]
+        d, out[weight] = v.merge(rank, on=["item", "cid"]), {}
+        for name, roles in stats.GROUPS.items():
+            levels = {"role": roles[-1], **reference} if len(roles) > 1 else reference
+            fit = stats.claim_model(d[d["role"].isin(roles)], "kept", levels, ("rank", "position", "length10"))
+            out[weight][name] = fit.step("rank", 0.1, 0.9) | {"converged": fit.converged}
+    return out
 
 
 # --- which explanations are found --------------------------------------------
@@ -155,6 +190,7 @@ def notes(split: str, cfg: dict) -> dict:
 def run(split: str, cfg: dict, embedder) -> dict:
     return {
         "hedging": hedging(split, cfg),
+        "novelty_by_group": novelty_by_group(split, cfg),
         "reach": reach(split, cfg, embedder),
         "leaks": leaks(split, cfg),
         "notes": notes(split, cfg),

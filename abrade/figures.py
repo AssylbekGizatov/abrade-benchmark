@@ -280,22 +280,20 @@ def abduction_gap(summary: dict):
         ("creative_any5", BLUE, "writes it among five"),
         ("selective_corrected", BLUE_DARK, "chooses it among four, corrected for guessing"),
     )
-    fig, ax = plt.subplots(figsize=(WIDTH * 0.95, 2.6))
+    fig, ax = plt.subplots(figsize=(WIDTH * 0.95, 3.3))
     ticks, names, y = [], [], 0
     for row in rows:
         if row is None:
-            y += 0.6
+            y += 0.5
             continue
         name, v = row
-        values = [v[p]["estimate"] for p, _, _ in parts]
-        ax.plot([min(values), max(values)], [y, y], color=GRID, lw=5, zorder=1, solid_capstyle="butt")
-        for part, color, _ in parts:
-            _dot(ax, v[part]["estimate"], y, v[part]["lo"], v[part]["hi"], color, size=7)
+        for shift, (part, color, _) in zip((-0.24, 0, 0.24), parts, strict=True):  # intervals overlap, so one line each
+            _dot(ax, v[part]["estimate"], y + shift, v[part]["lo"], v[part]["hi"], color, size=6)
         ticks.append(y)
         names.append(name)
         y += 1
     ax.set_yticks(ticks, names)
-    ax.set_ylim(y - 0.4, -0.6)
+    ax.set_ylim(y - 0.45, -0.55)
     ax.set_xlim(0, 1)
     _percent(ax)
     ax.set_xlabel("Share of papers, 95% interval")
@@ -346,7 +344,14 @@ def marker_years(table: pd.DataFrame, event: tuple[float, str] = (2022.92, "Chat
     ax.annotate(f"{last['rate']:.1f}", (last["year"], last["rate"]), xytext=(7, 0), textcoords="offset points", va="center")
     ax.axvline(event[0], color=MUTED, lw=1.2, dashes=(6, 4))
     ax.annotate(
-        event[1], (event[0], ax.get_ylim()[1]), xytext=(-5, -2), textcoords="offset points", ha="right", va="top", color=MUTED
+        event[1],
+        (event[0], ax.get_ylim()[1]),
+        xytext=(-5, -2),
+        textcoords="offset points",
+        ha="right",
+        va="top",
+        color=MUTED,
+        bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5},  # the text must not sit on a grid line
     )
     ax.set_ylim(0, None)
     ax.set_xlim(t["year"].min(), t["year"].max() + 0.4)

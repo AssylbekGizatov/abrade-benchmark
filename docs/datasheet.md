@@ -40,7 +40,7 @@ The questions follow Gebru et al., Datasheets for Datasets, Communications of th
 
 **Errors and noise.** Known sources: roles are a matter of judgement for some claims; the judge makes errors at the rate reported in the paper; the novelty weight depends on which earlier papers were retrieved.
 
-**Personal data.** Author names are not stored. Items carry the arXiv identifier, which leads to the public record.
+**Personal data.** Author names are not stored. Items carry the arXiv identifier, which leads to the public record. Abstracts are stored as arXiv distributes them. About twenty of the earlier and candidate abstracts contain a contact address that their authors had written into the text; none of the benchmark items does.
 
 ## Collection
 

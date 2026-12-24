@@ -35,6 +35,8 @@ MINUS = "\u2212"
 
 # --- formatting --------------------------------------------------------------
 def _sign(text: str) -> str:
+    """A real minus sign, and none before a value that rounds to zero."""
+    text = re.sub(r"(?<![\d.])-(0(?:\.0+)?)(?![\d.])", r"\1", text)
     return re.sub(r"(?<![\d.])-(?=[\d.])", MINUS, text)
 
 
@@ -95,7 +97,7 @@ def days(first: str, last: str) -> str:
 
 def repository() -> str:
     found = re.search(r"^repository-code:\s*\"?([^\s\"]+)", (ROOT / "CITATION.cff").read_text(encoding="utf-8"), re.M)
-    return found[1] if found else "REPOSITORY"
+    return f"at <{found[1]}>" if found else "in the repository that accompanies this paper"
 
 
 # --- facts -------------------------------------------------------------------
@@ -153,15 +155,23 @@ def facts(split: str = "main") -> dict:
         "kappa_roles": s["role_agreement"]["kappa_six_roles"],
         "kappa_abd": s["role_agreement"]["kappa_abductive"],
         "weight_validity": s["weights"]["own_minus_background_w"],
+        "weight_in_sd": s["weights"]["in_sd"],
         "chain_items": s["chain"]["items"],
         "first_version": first_version(),
         "unmeasured": s["unmeasurable"],
         "second": s["judge"].get("second_judge"),
         "change": {r["condition"]: r for r in s["changes"]["by_condition"]},
+        "scale": s["premium_scale"],
+        "sens": {
+            r["analysis"]: {h: {k: r[f"{h}_{k}"] for k in ("estimate", "lo", "hi")} for h in EXPECTED if f"{h}_lo" in r}
+            for r in s["sensitivity"]
+        },
         "damage": {(r["condition"], r["group"]): r for r in s["changes"]["by_group"]},
         "control_items": len({c["item"] for c in controls}),
         "judge_name": primary,
         "judge": judge,
+        "judge_role": {r["kind"]: r for r in s["judge"]["by_role"] if r["judge"] == primary},
+        "epoch": s["sample"]["by_epoch"],
         "calls": len(ledger),
         "usd": f"{sum(r['usd'] for r in ledger):.2f}",
         "run_dates": days(dates[0], dates[-1]),
@@ -183,6 +193,7 @@ def facts(split: str = "main") -> dict:
         "shares": verdict_means(s),
         "failed": sum(not r["ok"] for r in ledger),
         "hedge": s["exploratory"]["hedging"],
+        "novel": s["exploratory"]["novelty_by_group"],
         "reach": s["exploratory"]["reach"],
         "leaks": s["exploratory"]["leaks"],
         "notes": s["exploratory"]["notes"],
@@ -249,14 +260,14 @@ def table_loss(f: dict) -> str:
     rows = []
     for key, name in CONDITIONS.items():
         r, v = f["loss"][key, "all"], f["shares"][key]
-        interval = lambda k, r=r: ci({"estimate": r[k], "lo": r[f"{k}_lo"], "hi": r[f"{k}_hi"]}, 3)  # noqa: E731
+        interval = lambda k, d=3, r=r: ci({"estimate": r[k], "lo": r[f"{k}_lo"], "hi": r[f"{k}_hi"]}, d)  # noqa: E731
         rows.append(
             [
                 name,
                 *(points(v.get(k, 0)) for k in ("kept", "blurred", "altered", "lost")),
                 interval("CL"),
                 interval("NL"),
-                interval("NP"),
+                interval("NP", 4),
             ]
         )
     return pipe(
@@ -273,6 +284,7 @@ QUESTIONS = {
     "H4": "Recovery 0 to 1, probability that the claim is kept",
     "H5": "Protected claims, guarded minus plain rewrite",
 }
+DECIMALS = {"H1a": 4, "H1b": 4}  # the novelty premium is small by construction
 EXPECTED = {"H1a": 1, "H1b": 1, "H2a": -1, "H2b": -1, "H3": 1, "H4": 1, "H5": 1}
 
 
@@ -285,7 +297,7 @@ def outcome(f: dict, h: str) -> str:
 
 def table_confirmatory(f: dict) -> str:
     rows = [
-        [h, text, ci(f["H"][h], 3), pval(f["H"][h]["p"]), pval(f["H"][h]["p_holm"]), outcome(f, h)]
+        [h, text, ci(f["H"][h], DECIMALS.get(h, 3)), pval(f["H"][h]["p"]), pval(f["H"][h]["p_holm"]), outcome(f, h)]
         for h, text in QUESTIONS.items()
     ]
     return pipe(["", "Contrast", "Estimate [95% CI]", "p", "p, Holm", "Outcome"], rows, "llrrrl")
@@ -325,7 +337,11 @@ def table_sensitivity(f: dict) -> str:
     for r in f["s"]["sensitivity"]:
 
         def cell(h: str, r=r) -> str:
-            return ci({k: r[f"{h}_{k}"] for k in ("estimate", "lo", "hi")}, 3) if r.get(f"{h}_estimate") is not None else ""
+            return (
+                ci({k: r[f"{h}_{k}"] for k in ("estimate", "lo", "hi")}, DECIMALS.get(h, 3))
+                if r.get(f"{h}_estimate") is not None
+                else ""
+            )
 
         name = {"only pre_llm": "papers of 2018-2019 only", "only post_cutoff": "papers of November-December 2026 only"}.get(
             r["analysis"], r["analysis"]
@@ -386,7 +402,8 @@ def term(name: str) -> str:
     if name in TERMS:
         return TERMS[name]
     factor, _, level = name.partition("=")
-    level = {**{k: short(k) for k in NAMES}, **CONDITIONS, "post_cutoff": "after the cutoff"}.get(level, level)
+    fields = {k: st["label"].lower() for k, st in load_config()["strata"].items()}
+    level = {**{k: short(k) for k in NAMES}, **CONDITIONS, **fields, "post_cutoff": "after the cutoff"}.get(level, level)
     return f"{FACTORS[factor]}: {level}"
 
 

@@ -117,6 +117,10 @@ def test_planted_effects_are_found(world):
 
 def test_novelty_weights_separate_known_groups(world):
     assert world["summary"]["weights"]["own_minus_background_w"]["lo"] > 0
+    assert world["summary"]["weights"]["in_sd"]["w"] > 0
+    ab = world["summary"]["abduction"]
+    by_hand = sum(r["selective_corrected"]["estimate"] - r["creative_top1"]["estimate"] for r in ab["by_model"].values())
+    assert ab["mean_of_models"]["gap"]["estimate"] == pytest.approx(by_hand / len(ab["by_model"]))
 
 
 def test_protected_claims_are_never_lost_in_the_guarded_condition(world):
@@ -164,6 +168,9 @@ def test_exploratory_analyses_find_what_was_planted(world):
     assert rewrite["stronger"]["plain"]["estimate"] == 0 and rewrite["stronger_difference"]["lo"] > 0
     assert rewrite["gap"]["estimate"] < rewrite["gap_stronger_forgiven"]["estimate"] < 0
     share = {name: r["estimate"] for name, r in found["hedging"]["hedged_share"].items()}
+    assert found["hedging"]["per_1000"]["rewrite"]["hi"] < 0
+    assert set(found["novelty_by_group"]) == {"w", "w_check", "w_lex"}
+    assert all(set(r) == set(stats.GROUPS) for r in found["novelty_by_group"].values())
     assert share["abductive"] > share["deductive or inductive"] > share["background, puzzle or method"]
     assert found["leaks"]["planted"] == found["leaks"]["planted_found"] == 4 * 2
     assert sum(found["leaks"]["counts"].values()) == found["leaks"]["n"]

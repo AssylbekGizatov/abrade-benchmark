@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from abrade import report
 from abrade.metrics import (
     bootstrap,
     corrected_accuracy,
@@ -147,3 +148,11 @@ def test_self_preference_of_a_judge():
     assert found["estimate"] == pytest.approx(0.2)
     assert found["lo"] <= 0.2 + 1e-9 and found["hi"] >= 0.2 - 1e-9
     assert self_preference(pd.DataFrame(rows), "not under test", cfg) is None
+
+
+def test_numbers_are_printed_with_a_real_minus_and_no_negative_zero():
+    assert report.ci({"estimate": -0.0002, "lo": -0.0031, "hi": 0.0023}, 3) == "0.000 [\u22120.003, 0.002]"
+    assert report.points(-0.0001) == "0.0"
+    assert report.dec(-10.0, 1) == "\u221210.0"
+    assert report.dec(-0.04, 1) == "0.0"
+    assert report.pct(-0.25) == "\u221225%"
