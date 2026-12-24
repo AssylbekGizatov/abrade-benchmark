@@ -1,0 +1,2517 @@
+[
+ {
+  "id": "abdulhai2026",
+  "type": "article",
+  "title": "How LLMs distort our written language",
+  "author": [
+   {
+    "family": "Abdulhai",
+    "given": "Marwa"
+   },
+   {
+    "family": "White",
+    "given": "Isadora"
+   },
+   {
+    "family": "Wan",
+    "given": "Yanming"
+   },
+   {
+    "family": "Qureshi",
+    "given": "Ibrahim"
+   },
+   {
+    "family": "Leibo",
+    "given": "Joel Z."
+   },
+   {
+    "family": "Kleiman-Weiner",
+    "given": "Max"
+   },
+   {
+    "family": "Jaques",
+    "given": "Natasha"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2603.18161",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "number": "arXiv:2603.18161",
+  "genre": "Preprint"
+ },
+ {
+  "id": "agarwal2024",
+  "type": "paper-conference",
+  "title": "AI suggestions homogenize writing toward Western styles and diminish cultural nuances",
+  "author": [
+   {
+    "family": "Agarwal",
+    "given": "Dhruv"
+   },
+   {
+    "family": "Naaman",
+    "given": "Mor"
+   },
+   {
+    "family": "Vashistha",
+    "given": "Aditya"
+   }
+  ],
+  "container-title": "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems",
+  "page": "1-21",
+  "publisher": "ACM",
+  "DOI": "10.1145/3706598.3713564",
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     4,
+     25
+    ]
+   ]
+  }
+ },
+ {
+  "id": "anderson2024",
+  "type": "paper-conference",
+  "title": "Homogenization effects of large language models on human creative ideation",
+  "author": [
+   {
+    "family": "Anderson",
+    "given": "Barrett R"
+   },
+   {
+    "family": "Shah",
+    "given": "Jash Hemant"
+   },
+   {
+    "family": "Kreminski",
+    "given": "Max"
+   }
+  ],
+  "container-title": "Creativity and Cognition",
+  "page": "413-425",
+  "publisher": "ACM",
+  "DOI": "10.1145/3635636.3656204",
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     6,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bao2026",
+  "type": "article",
+  "title": "Thousands of scientists find AI rarely says no in science",
+  "author": [
+   {
+    "family": "Bao",
+    "given": "Honglin"
+   },
+   {
+    "family": "Wu",
+    "given": "Siyang"
+   },
+   {
+    "family": "Liu",
+    "given": "Xiao"
+   },
+   {
+    "family": "Li",
+    "given": "Sida"
+   },
+   {
+    "family": "Cao",
+    "given": "Shiyun"
+   },
+   {
+    "family": "Evans",
+    "given": "James A."
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2606.08251",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "number": "arXiv:2606.08251",
+  "genre": "Preprint"
+ },
+ {
+  "id": "belem2026",
+  "type": "paper-conference",
+  "title": "From ‘may’ to ‘is’: Certainty distortion in language model rewriting",
+  "author": [
+   {
+    "family": "Belém",
+    "given": "Catarina G"
+   },
+   {
+    "family": "Wu",
+    "given": "Shang"
+   },
+   {
+    "family": "Yao",
+    "given": "Randol H."
+   },
+   {
+    "family": "Steyvers",
+    "given": "Mark"
+   },
+   {
+    "family": "Singh",
+    "given": "Sameer"
+   },
+   {
+    "family": "Smyth",
+    "given": "Padhraic"
+   }
+  ],
+  "container-title": "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+  "page": "21426-21464",
+  "publisher": "Association for Computational Linguistics",
+  "DOI": "10.18653/2026.emnlp-main.931",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bhagavatula2019",
+  "type": "article",
+  "title": "Abductive commonsense reasoning",
+  "author": [
+   {
+    "family": "Bhagavatula",
+    "given": "Chandra"
+   },
+   {
+    "family": "Le Bras",
+    "given": "Ronan"
+   },
+   {
+    "family": "Malaviya",
+    "given": "Chaitanya"
+   },
+   {
+    "family": "Sakaguchi",
+    "given": "Keisuke"
+   },
+   {
+    "family": "Holtzman",
+    "given": "Ari"
+   },
+   {
+    "family": "Rashkin",
+    "given": "Hannah"
+   },
+   {
+    "family": "Downey",
+    "given": "Doug"
+   },
+   {
+    "family": "Yih",
+    "given": "Scott Wen-tau"
+   },
+   {
+    "family": "Choi",
+    "given": "Yejin"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.1908.05739",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "number": "arXiv:1908.05739",
+  "genre": "Preprint"
+ },
+ {
+  "id": "centonze2026",
+  "type": "paper-conference",
+  "title": "Beyond fluency: A framework for analyzing epistemic and argumentative shifts in AI-assisted scientific text reformulation",
+  "author": [
+   {
+    "family": "Centonze",
+    "given": "Laura"
+   }
+  ],
+  "container-title": "Proceedings of the 4th Workshop on Artificial Intelligence for Scientific Publications",
+  "page": "133-141",
+  "publisher": "Association for Computational Linguistics",
+  "DOI": "10.18653/2026.wasp-1.15",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "chen2025",
+  "type": "article",
+  "title": "HypoSpace: A diagnostic benchmark for set-valued hypothesis generation under underdetermination and sublinear coverage bounds",
+  "author": [
+   {
+    "family": "Chen",
+    "given": "Tingting"
+   },
+   {
+    "family": "Lin",
+    "given": "Beibei"
+   },
+   {
+    "family": "Yuan",
+    "given": "Zifeng"
+   },
+   {
+    "family": "Zou",
+    "given": "Qiran"
+   },
+   {
+    "family": "He",
+    "given": "Hongyu"
+   },
+   {
+    "family": "Goyal",
+    "given": "Anirudh"
+   },
+   {
+    "family": "Ong",
+    "given": "Yew-Soon"
+   },
+   {
+    "family": "Liu",
+    "given": "Dianbo"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2510.15614",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "number": "arXiv:2510.15614",
+  "genre": "Preprint"
+ },
+ {
+  "id": "cohen1968",
+  "type": "article-journal",
+  "title": "Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit",
+  "author": [
+   {
+    "family": "Cohen",
+    "given": "Jacob"
+   }
+  ],
+  "container-title": "Psychological Bulletin",
+  "volume": "70",
+  "issue": "4",
+  "page": "213-220",
+  "publisher": "American Psychological Association (APA)",
+  "DOI": "10.1037/h0026256",
+  "issued": {
+   "date-parts": [
+    [
+     1968
+    ]
+   ]
+  }
+ },
+ {
+  "id": "del2022",
+  "type": "paper-conference",
+  "title": "True Detective: A deep abductive reasoning benchmark undoable for GPT-3 and challenging for GPT-4",
+  "author": [
+   {
+    "family": "Del",
+    "given": "Maksym"
+   },
+   {
+    "family": "Fishel",
+    "given": "Mark"
+   }
+  ],
+  "container-title": "Proceedings of the 12th Joint Conference on Lexical and Computational Semantics (*SEM 2023)",
+  "page": "314-322",
+  "publisher": "Association for Computational Linguistics",
+  "DOI": "10.18653/v1/2023.starsem-1.28",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  }
+ },
+ {
+  "id": "doshi2024",
+  "type": "article-journal",
+  "title": "Generative AI enhances individual creativity but reduces the collective diversity of novel content",
+  "author": [
+   {
+    "family": "Doshi",
+    "given": "Anil R."
+   },
+   {
+    "family": "Hauser",
+    "given": "Oliver P."
+   }
+  ],
+  "container-title": "Science Advances",
+  "volume": "10",
+  "issue": "28",
+  "publisher": "American Association for the Advancement of Science (AAAS)",
+  "DOI": "10.1126/sciadv.adn5290",
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     7,
+     12
+    ]
+   ]
+  },
+  "page": "eadn5290"
+ },
+ {
+  "id": "efron1993",
+  "type": "book",
+  "title": "An introduction to the bootstrap",
+  "author": [
+   {
+    "family": "Efron",
+    "given": "Bradley"
+   },
+   {
+    "family": "Tibshirani",
+    "given": "Robert J."
+   }
+  ],
+  "publisher": "Springer US",
+  "DOI": "10.1007/978-1-4899-4541-9",
+  "issued": {
+   "date-parts": [
+    [
+     1993
+    ]
+   ]
+  }
+ },
+ {
+  "id": "feng2026",
+  "type": "article-journal",
+  "title": "LLM-assisted writing deserves empirical evaluation",
+  "author": [
+   {
+    "family": "Feng",
+    "given": "Xuan Zhong"
+   },
+   {
+    "family": "Lin",
+    "given": "Yi"
+   },
+   {
+    "family": "Zhang",
+    "given": "Yiye"
+   },
+   {
+    "family": "Weng",
+    "given": "Chunhua"
+   },
+   {
+    "family": "Peng",
+    "given": "Yifan"
+   }
+  ],
+  "container-title": "<span class=\"nocase\">npj</span> Digital Medicine",
+  "volume": "9",
+  "issue": "1",
+  "publisher": "Springer Science and Business Media LLC",
+  "DOI": "10.1038/s41746-026-03556-8",
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     8
+    ]
+   ]
+  },
+  "page": "1006"
+ },
+ {
+  "id": "frankfurt1958",
+  "type": "article-journal",
+  "title": "Peirce's notion of abduction",
+  "author": [
+   {
+    "family": "Frankfurt",
+    "given": "Harry G."
+   }
+  ],
+  "container-title": "The Journal of Philosophy",
+  "volume": "55",
+  "issue": "14",
+  "page": "593-597",
+  "publisher": "Philosophy Documentation Center",
+  "DOI": "10.2307/2021966",
+  "issued": {
+   "date-parts": [
+    [
+     1958,
+     7,
+     3
+    ]
+   ]
+  }
+ },
+ {
+  "id": "friedman2022",
+  "type": "article",
+  "title": "The Vendi Score: A diversity evaluation metric for machine learning",
+  "author": [
+   {
+    "family": "Friedman",
+    "given": "Dan"
+   },
+   {
+    "family": "Dieng",
+    "given": "Adji Bousso"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2210.02410",
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "number": "arXiv:2210.02410",
+  "genre": "Preprint"
+ },
+ {
+  "id": "gebru2021",
+  "type": "article-journal",
+  "title": "Datasheets for datasets",
+  "author": [
+   {
+    "family": "Gebru",
+    "given": "Timnit"
+   },
+   {
+    "family": "Morgenstern",
+    "given": "Jamie"
+   },
+   {
+    "family": "Vecchione",
+    "given": "Briana"
+   },
+   {
+    "family": "Vaughan",
+    "given": "Jennifer Wortman"
+   },
+   {
+    "family": "Wallach",
+    "given": "Hanna"
+   },
+   {
+    "family": "Daumé",
+    "given": "Hal",
+    "suffix": "III"
+   },
+   {
+    "family": "Crawford",
+    "given": "Kate"
+   }
+  ],
+  "container-title": "Communications of the ACM",
+  "volume": "64",
+  "issue": "12",
+  "page": "86-92",
+  "publisher": "Association for Computing Machinery (ACM)",
+  "DOI": "10.1145/3458723",
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     11,
+     19
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gupta2025",
+  "type": "paper-conference",
+  "title": "All that glitters is not novel: Plagiarism in AI generated research",
+  "author": [
+   {
+    "family": "Gupta",
+    "given": "Tarun"
+   },
+   {
+    "family": "Pruthi",
+    "given": "Danish"
+   }
+  ],
+  "container-title": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+  "page": "25721-25738",
+  "publisher": "Association for Computational Linguistics",
+  "DOI": "10.18653/v1/2025.acl-long.1249",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gururangan2018",
+  "type": "paper-conference",
+  "title": "Annotation artifacts in natural language inference data",
+  "author": [
+   {
+    "family": "Gururangan",
+    "given": "Suchin"
+   },
+   {
+    "family": "Swayamdipta",
+    "given": "Swabha"
+   },
+   {
+    "family": "Levy",
+    "given": "Omer"
+   },
+   {
+    "family": "Schwartz",
+    "given": "Roy"
+   },
+   {
+    "family": "Bowman",
+    "given": "Samuel"
+   },
+   {
+    "family": "Smith",
+    "given": "Noah A."
+   }
+  ],
+  "container-title": "Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 2 (Short Papers)",
+  "page": "107-112",
+  "publisher": "Association for Computational Linguistics",
+  "DOI": "10.18653/v1/n18-2017",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  }
+ },
+ {
+  "id": "hao2026",
+  "type": "article-journal",
+  "title": "Artificial intelligence tools expand scientists’ impact but contract science’s focus",
+  "author": [
+   {
+    "family": "Hao",
+    "given": "Qianyue"
+   },
+   {
+    "family": "Xu",
+    "given": "Fengli"
+   },
+   {
+    "family": "Li",
+    "given": "Yong"
+   },
+   {
+    "family": "Evans",
+    "given": "James"
+   }
+  ],
+  "container-title": "Nature",
+  "volume": "649",
+  "issue": "8099",
+  "page": "1237-1243",
+  "publisher": "Springer Science and Business Media LLC",
+  "DOI": "10.1038/s41586-025-09922-y",
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     1,
+     14
+    ]
+   ]
+  }
+ },
+ {
+  "id": "harman1965",
+  "type": "article-journal",
+  "title": "The inference to the best explanation",
+  "author": [
+   {
+    "family": "Harman",
+    "given": "Gilbert H."
+   }
+  ],
+  "container-title": "The Philosophical Review",
+  "volume": "74",
+  "issue": "1",
+  "page": "88-95",
+  "publisher": "JSTOR",
+  "DOI": "10.2307/2183532",
+  "issued": {
+   "date-parts": [
+    [
+     1965,
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "id": "he2025",
+  "type": "article",
+  "title": "GEAR: A general evaluation framework for abductive reasoning",
+  "author": [
+   {
+    "family": "He",
+    "given": "Kaiyu"
+   },
+   {
+    "family": "Wu",
+    "given": "Peilin"
+   },
+   {
+    "family": "Zhang",
+    "given": "Mian"
+   },
+   {
+    "family": "Wan",
+    "given": "Kun"
+   },
+   {
+    "family": "Zhao",
+    "given": "Wentian"
+   },
+   {
+    "family": "Du",
+    "given": "Xinya"
+   },
+   {
+    "family": "Chen",
+    "given": "Zhiyu"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2509.24096",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "number": "arXiv:2509.24096",
+  "genre": "Preprint"
+ },
+ {
+  "id": "holm1979",
+  "type": "article-journal",
+  "title": "A simple sequentially rejective multiple test procedure",
+  "author": [
+   {
+    "family": "Holm",
+    "given": "Sture"
+   }
+  ],
+  "container-title": "Scandinavian Journal of Statistics",
+  "volume": "6",
+  "issue": "2",
+  "page": "65-70",
+  "issued": {
+   "date-parts": [
+    [
+     1979
+    ]
+   ]
+  },
+  "URL": "https://www.jstor.org/stable/4615733"
+ },
+ {
+  "id": "holton1979",
+  "type": "chapter",
+  "title": "Einstein’s model for constructing a scientific theory",
+  "author": [
+   {
+    "family": "Holton",
+    "given": "Gerald"
+   }
+  ],
+  "container-title": "Albert Einstein: His influence on physics, philosophy and politics",
+  "page": "109-136",
+  "publisher": "Vieweg+Teubner Verlag",
+  "DOI": "10.1007/978-3-322-91080-6_9",
+  "issued": {
+   "date-parts": [
+    [
+     1979
+    ]
+   ]
+  },
+  "editor": [
+   {
+    "family": "Aichelburg",
+    "given": "Peter C."
+   },
+   {
+    "family": "Sexl",
+    "given": "Roman U."
+   }
+  ]
+ },
+ {
+  "id": "isch2026",
+  "type": "paper-conference",
+  "title": "Narrative license and model sycophancy in LLM summaries of scientific work",
+  "author": [
+   {
+    "family": "Isch",
+    "given": "Calvin"
+   },
+   {
+    "family": "Jennings",
+    "given": "Grace"
+   }
+  ],
+  "container-title": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+  "page": "16418-16432",
+  "publisher": "Association for Computational Linguistics",
+  "DOI": "10.18653/v1/2026.acl-long.746",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "jang2026",
+  "type": "article",
+  "title": "SciZoom: A large-scale benchmark for hierarchical scientific summarization across the LLM era",
+  "author": [
+   {
+    "family": "Jang",
+    "given": "Han"
+   },
+   {
+    "family": "Lee",
+    "given": "Junhyeok"
+   },
+   {
+    "family": "Choi",
+    "given": "Kyu Sung"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2603.16131",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "number": "arXiv:2603.16131",
+  "genre": "Preprint"
+ },
+ {
+  "id": "jiang2025",
+  "type": "paper-conference",
+  "title": "Artificial hivemind: The open-ended homogeneity of language models (and beyond)",
+  "author": [
+   {
+    "family": "Jiang",
+    "given": "Liwei"
+   },
+   {
+    "family": "Chai",
+    "given": "Yuanjun"
+   },
+   {
+    "family": "Li",
+    "given": "Margaret"
+   },
+   {
+    "family": "Liu",
+    "given": "Mickel"
+   },
+   {
+    "family": "Fok",
+    "given": "Raymond"
+   },
+   {
+    "family": "Dziri",
+    "given": "Nouha"
+   },
+   {
+    "family": "Tsvetkov",
+    "given": "Yulia"
+   },
+   {
+    "family": "Sap",
+    "given": "Maarten"
+   },
+   {
+    "family": "Choi",
+    "given": "Yejin"
+   }
+  ],
+  "container-title": "Advances in Neural Information Processing Systems 38",
+  "page": "90705-90774",
+  "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+  "DOI": "10.52202/085713-2732",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "jo2026",
+  "type": "article",
+  "title": "Incentives shape how humans co-create with generative AI",
+  "author": [
+   {
+    "family": "Jo",
+    "given": "Nathanael"
+   },
+   {
+    "family": "Raghavan",
+    "given": "Manish"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2604.03529",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "number": "arXiv:2604.03529",
+  "genre": "Preprint"
+ },
+ {
+  "id": "kaliutau2026",
+  "type": "article",
+  "title": "Same change, different meaning: A paired audit of epistemic drift in LLM rewrites",
+  "author": [
+   {
+    "family": "Kaliutau",
+    "given": "Aliaksei"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2611.37726",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "number": "arXiv:2611.37726",
+  "genre": "Preprint"
+ },
+ {
+  "id": "kassis2026",
+  "type": "article",
+  "title": "Scientific Agent Skills: A library of procedural knowledge for research agents",
+  "author": [
+   {
+    "family": "Kassis",
+    "given": "Timothy"
+   },
+   {
+    "family": "Agarwal",
+    "given": "Vinayak"
+   },
+   {
+    "family": "He",
+    "given": "Yuhuan"
+   },
+   {
+    "family": "Patel",
+    "given": "Darshil"
+   },
+   {
+    "family": "Brueckner",
+    "given": "Aubrey M."
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2609.00065",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "number": "arXiv:2609.00065",
+  "genre": "Preprint"
+ },
+ {
+  "id": "kirk2023",
+  "type": "article",
+  "title": "Understanding the effects of RLHF on LLM generalisation and diversity",
+  "author": [
+   {
+    "family": "Kirk",
+    "given": "Robert"
+   },
+   {
+    "family": "Mediratta",
+    "given": "Ishita"
+   },
+   {
+    "family": "Nalmpantis",
+    "given": "Christoforos"
+   },
+   {
+    "family": "Luketina",
+    "given": "Jelena"
+   },
+   {
+    "family": "Hambro",
+    "given": "Eric"
+   },
+   {
+    "family": "Grefenstette",
+    "given": "Edward"
+   },
+   {
+    "family": "Raileanu",
+    "given": "Roberta"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2310.06452",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "number": "arXiv:2310.06452",
+  "genre": "Preprint"
+ },
+ {
+  "id": "kobak2025",
+  "type": "article-journal",
+  "title": "Delving into LLM-assisted writing in biomedical publications through excess vocabulary",
+  "author": [
+   {
+    "family": "Kobak",
+    "given": "Dmitry"
+   },
+   {
+    "family": "González-Márquez",
+    "given": "Rita"
+   },
+   {
+    "family": "Horvát",
+    "given": "Emőke-Ágnes"
+   },
+   {
+    "family": "Lause",
+    "given": "Jan"
+   }
+  ],
+  "container-title": "Science Advances",
+  "volume": "11",
+  "issue": "27",
+  "publisher": "American Association for the Advancement of Science (AAAS)",
+  "DOI": "10.1126/sciadv.adt3813",
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     7,
+     4
+    ]
+   ]
+  },
+  "page": "eadt3813"
+ },
+ {
+  "id": "kosch2026",
+  "type": "article",
+  "title": "How did writing change at CHI? Analyzing 44 years of CHI writing before and after the introduction of large language models",
+  "author": [
+   {
+    "family": "Kosch",
+    "given": "Thomas"
+   },
+   {
+    "family": "Welsch",
+    "given": "Robin"
+   },
+   {
+    "family": "Hedderich",
+    "given": "Michael"
+   },
+   {
+    "family": "Katins",
+    "given": "Christopher"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2609.23090",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "number": "arXiv:2609.23090",
+  "genre": "Preprint"
+ },
+ {
+  "id": "kusumegi2025",
+  "type": "article-journal",
+  "title": "Scientific production in the era of large language models",
+  "author": [
+   {
+    "family": "Kusumegi",
+    "given": "Keigo"
+   },
+   {
+    "family": "Yang",
+    "given": "Xinyu"
+   },
+   {
+    "family": "Ginsparg",
+    "given": "Paul"
+   },
+   {
+    "family": "de Vaan",
+    "given": "Mathijs"
+   },
+   {
+    "family": "Stuart",
+    "given": "Toby"
+   },
+   {
+    "family": "Yin",
+    "given": "Yian"
+   }
+  ],
+  "container-title": "Science",
+  "volume": "390",
+  "issue": "6779",
+  "page": "1240-1243",
+  "publisher": "American Association for the Advancement of Science (AAAS)",
+  "DOI": "10.1126/science.adw3000",
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     12,
+     18
+    ]
+   ]
+  }
+ },
+ {
+  "id": "liang2024",
+  "type": "paper-conference",
+  "title": "Mapping the increasing use of LLMs in scientific papers",
+  "author": [
+   {
+    "family": "Liang",
+    "given": "Weixin"
+   },
+   {
+    "family": "Zhang",
+    "given": "Yaohui"
+   },
+   {
+    "family": "Wu",
+    "given": "Zhengxuan"
+   },
+   {
+    "family": "Lepp",
+    "given": "Haley"
+   },
+   {
+    "family": "Ji",
+    "given": "Wenlong"
+   },
+   {
+    "family": "Zhao",
+    "given": "Xuandong"
+   },
+   {
+    "family": "Cao",
+    "given": "Hancheng"
+   },
+   {
+    "family": "Liu",
+    "given": "Sheng"
+   },
+   {
+    "family": "He",
+    "given": "Siyu"
+   },
+   {
+    "family": "Huang",
+    "given": "Zhi"
+   },
+   {
+    "family": "Yang",
+    "given": "Diyi"
+   },
+   {
+    "family": "Potts",
+    "given": "Christopher"
+   },
+   {
+    "family": "Manning",
+    "given": "Christopher D"
+   },
+   {
+    "family": "Zou",
+    "given": "James"
+   }
+  ],
+  "container-title": "First Annual Conference on Language Modeling (COLM 2024)",
+  "page": "5540-5566",
+  "publisher": "COLM (Conference on Language Modeling)",
+  "DOI": "10.52202/087200-0229",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  }
+ },
+ {
+  "id": "liangzeger1986",
+  "type": "article-journal",
+  "title": "Longitudinal data analysis using generalized linear models",
+  "author": [
+   {
+    "family": "Liang",
+    "given": "Kung-Yee"
+   },
+   {
+    "family": "Zeger",
+    "given": "Scott L."
+   }
+  ],
+  "container-title": "Biometrika",
+  "volume": "73",
+  "issue": "1",
+  "page": "13-22",
+  "publisher": "Oxford University Press (OUP)",
+  "DOI": "10.1093/biomet/73.1.13",
+  "issued": {
+   "date-parts": [
+    [
+     1986
+    ]
+   ]
+  }
+ },
+ {
+  "id": "lin2025",
+  "type": "article",
+  "title": "Large language models reshape the language of science",
+  "author": [
+   {
+    "family": "Lin",
+    "given": "Dingkang"
+   },
+   {
+    "family": "Zhao",
+    "given": "Naixuan"
+   },
+   {
+    "family": "Tian",
+    "given": "Dan"
+   },
+   {
+    "family": "Li",
+    "given": "Jiang"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2504.12317",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "number": "arXiv:2504.12317",
+  "genre": "Preprint"
+ },
+ {
+  "id": "lipton2004",
+  "type": "book",
+  "title": "Inference to the best explanation",
+  "edition": "2",
+  "author": [
+   {
+    "family": "Lipton",
+    "given": "Peter"
+   }
+  ],
+  "publisher": "Routledge",
+  "publisher-place": "London",
+  "issued": {
+   "date-parts": [
+    [
+     2004
+    ]
+   ]
+  },
+  "DOI": "10.4324/9780203470855"
+ },
+ {
+  "id": "liu2025",
+  "type": "paper-conference",
+  "title": "ResearchBench: Benchmarking LLMs in scientific discovery via inspiration-based task decomposition",
+  "author": [
+   {
+    "family": "Liu",
+    "given": "Yujie"
+   },
+   {
+    "family": "Yang",
+    "given": "Zonglin"
+   },
+   {
+    "family": "Xie",
+    "given": "Tong"
+   },
+   {
+    "family": "Ni",
+    "given": "Jinjie"
+   },
+   {
+    "family": "Gao",
+    "given": "Ben"
+   },
+   {
+    "family": "Li",
+    "given": "Yuqiang"
+   },
+   {
+    "family": "Tang",
+    "given": "Shixiang"
+   },
+   {
+    "family": "Ouyang",
+    "given": "Wanli"
+   },
+   {
+    "family": "Cambria",
+    "given": "Erik"
+   },
+   {
+    "family": "Zhou",
+    "given": "Dongzhan"
+   }
+  ],
+  "container-title": "Findings of the Association for Computational Linguistics: ACL 2026",
+  "page": "13187-13207",
+  "publisher": "Association for Computational Linguistics",
+  "DOI": "10.18653/v1/2026.findings-acl.644",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "magnani2009",
+  "type": "book",
+  "title": "Abductive cognition",
+  "author": [
+   {
+    "family": "Magnani",
+    "given": "Lorenzo"
+   }
+  ],
+  "publisher": "Springer Berlin Heidelberg",
+  "DOI": "10.1007/978-3-642-03631-6",
+  "issued": {
+   "date-parts": [
+    [
+     2009
+    ]
+   ]
+  }
+ },
+ {
+  "id": "min2023",
+  "type": "paper-conference",
+  "title": "FActScore: Fine-grained atomic evaluation of factual precision in long form text generation",
+  "author": [
+   {
+    "family": "Min",
+    "given": "Sewon"
+   },
+   {
+    "family": "Krishna",
+    "given": "Kalpesh"
+   },
+   {
+    "family": "Lyu",
+    "given": "Xinxi"
+   },
+   {
+    "family": "Lewis",
+    "given": "Mike"
+   },
+   {
+    "family": "Yih",
+    "given": "Wen-tau"
+   },
+   {
+    "family": "Koh",
+    "given": "Pang"
+   },
+   {
+    "family": "Iyyer",
+    "given": "Mohit"
+   },
+   {
+    "family": "Zettlemoyer",
+    "given": "Luke"
+   },
+   {
+    "family": "Hajishirzi",
+    "given": "Hannaneh"
+   }
+  ],
+  "container-title": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+  "page": "12076-12100",
+  "publisher": "Association for Computational Linguistics",
+  "DOI": "10.18653/v1/2023.emnlp-main.741",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mohamed2025",
+  "type": "paper-conference",
+  "title": "LLM as a broken telephone: Iterative generation distorts information",
+  "author": [
+   {
+    "family": "Mohamed",
+    "given": "Amr"
+   },
+   {
+    "family": "Geng",
+    "given": "Mingmeng"
+   },
+   {
+    "family": "Vazirgiannis",
+    "given": "Michalis"
+   },
+   {
+    "family": "Shang",
+    "given": "Guokan"
+   }
+  ],
+  "container-title": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+  "page": "7493-7509",
+  "publisher": "Association for Computational Linguistics",
+  "DOI": "10.18653/v1/2025.acl-long.371",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "monroe2008",
+  "type": "article-journal",
+  "title": "Fightin' words: Lexical feature selection and evaluation for identifying the content of political conflict",
+  "author": [
+   {
+    "family": "Monroe",
+    "given": "Burt L."
+   },
+   {
+    "family": "Colaresi",
+    "given": "Michael P."
+   },
+   {
+    "family": "Quinn",
+    "given": "Kevin M."
+   }
+  ],
+  "container-title": "Political Analysis",
+  "volume": "16",
+  "issue": "4",
+  "page": "372-403",
+  "publisher": "Cambridge University Press (CUP)",
+  "DOI": "10.1093/pan/mpn018",
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  }
+ },
+ {
+  "id": "padmakumar2024",
+  "type": "article",
+  "title": "Does writing with language models reduce content diversity?",
+  "author": [
+   {
+    "family": "Padmakumar",
+    "given": "Vishakh"
+   },
+   {
+    "family": "He",
+    "given": "He"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2309.05196",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "number": "arXiv:2309.05196",
+  "genre": "Preprint"
+ },
+ {
+  "id": "panickssery2024",
+  "type": "paper-conference",
+  "title": "LLM evaluators recognize and favor their own generations",
+  "author": [
+   {
+    "family": "Panickssery",
+    "given": "Arjun"
+   },
+   {
+    "family": "Bowman",
+    "given": "Samuel"
+   },
+   {
+    "family": "Feng",
+    "given": "Shi"
+   }
+  ],
+  "container-title": "Advances in Neural Information Processing Systems 37",
+  "page": "68772-68802",
+  "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+  "DOI": "10.52202/079017-2197",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  }
+ },
+ {
+  "id": "park2023",
+  "type": "article-journal",
+  "title": "Papers and patents are becoming less disruptive over time",
+  "author": [
+   {
+    "family": "Park",
+    "given": "Michael"
+   },
+   {
+    "family": "Leahey",
+    "given": "Erin"
+   },
+   {
+    "family": "Funk",
+    "given": "Russell J."
+   }
+  ],
+  "container-title": "Nature",
+  "volume": "613",
+  "issue": "7942",
+  "page": "138-144",
+  "publisher": "Springer Science and Business Media LLC",
+  "DOI": "10.1038/s41586-022-05543-x",
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     1,
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "id": "peirce1934",
+  "type": "book",
+  "title": "Collected papers of Charles Sanders Peirce. Volume V: Pragmatism and pragmaticism",
+  "author": [
+   {
+    "family": "Peirce",
+    "given": "Charles Sanders"
+   }
+  ],
+  "editor": [
+   {
+    "family": "Hartshorne",
+    "given": "Charles"
+   },
+   {
+    "family": "Weiss",
+    "given": "Paul"
+   }
+  ],
+  "publisher": "Harvard University Press",
+  "publisher-place": "Cambridge, MA",
+  "issued": {
+   "date-parts": [
+    [
+     1934
+    ]
+   ]
+  }
+ },
+ {
+  "id": "perez2024",
+  "type": "article",
+  "title": "When LLMs play the telephone game: Cultural attractors as conceptual tools to evaluate LLMs in multi-turn settings",
+  "author": [
+   {
+    "family": "Perez",
+    "given": "Jérémy"
+   },
+   {
+    "family": "Kovač",
+    "given": "Grgur"
+   },
+   {
+    "family": "Léger",
+    "given": "Corentin"
+   },
+   {
+    "family": "Colas",
+    "given": "Cédric"
+   },
+   {
+    "family": "Molinaro",
+    "given": "Gaia"
+   },
+   {
+    "family": "Derex",
+    "given": "Maxime"
+   },
+   {
+    "family": "Oudeyer",
+    "given": "Pierre-Yves"
+   },
+   {
+    "family": "Moulin-Frier",
+    "given": "Clément"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2407.04503",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "number": "arXiv:2407.04503",
+  "genre": "Preprint"
+ },
+ {
+  "id": "peters2025",
+  "type": "article-journal",
+  "title": "Generalization bias in large language model summarization of scientific research",
+  "author": [
+   {
+    "family": "Peters",
+    "given": "Uwe"
+   },
+   {
+    "family": "Chin-Yee",
+    "given": "Benjamin"
+   }
+  ],
+  "container-title": "Royal Society Open Science",
+  "volume": "12",
+  "issue": "4",
+  "publisher": "The Royal Society",
+  "DOI": "10.1098/rsos.241776",
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     4
+    ]
+   ]
+  },
+  "page": "241776"
+ },
+ {
+  "id": "poliak2018",
+  "type": "paper-conference",
+  "title": "Hypothesis only baselines in natural language inference",
+  "author": [
+   {
+    "family": "Poliak",
+    "given": "Adam"
+   },
+   {
+    "family": "Naradowsky",
+    "given": "Jason"
+   },
+   {
+    "family": "Haldar",
+    "given": "Aparajita"
+   },
+   {
+    "family": "Rudinger",
+    "given": "Rachel"
+   },
+   {
+    "family": "Van Durme",
+    "given": "Benjamin"
+   }
+  ],
+  "container-title": "Proceedings of the Seventh Joint Conference on Lexical and Computational Semantics",
+  "page": "180-191",
+  "publisher": "Association for Computational Linguistics",
+  "DOI": "10.18653/v1/s18-2023",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  }
+ },
+ {
+  "id": "reuel2024",
+  "type": "paper-conference",
+  "title": "BetterBench: Assessing AI benchmarks, uncovering issues, and establishing best practices",
+  "author": [
+   {
+    "family": "Reuel",
+    "given": "Anka"
+   },
+   {
+    "family": "Hardy",
+    "given": "Amelia"
+   },
+   {
+    "family": "Smith",
+    "given": "Chandler"
+   },
+   {
+    "family": "Lamparth",
+    "given": "Max"
+   },
+   {
+    "family": "Hardy",
+    "given": "Malcolm"
+   },
+   {
+    "family": "Kochenderfer",
+    "given": "Mykel"
+   }
+  ],
+  "container-title": "Advances in Neural Information Processing Systems 37",
+  "page": "21763-21813",
+  "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+  "DOI": "10.52202/079017-0685",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  }
+ },
+ {
+  "id": "sainz2023",
+  "type": "paper-conference",
+  "title": "NLP evaluation in trouble: On the need to measure LLM data contamination for each benchmark",
+  "author": [
+   {
+    "family": "Sainz",
+    "given": "Oscar"
+   },
+   {
+    "family": "Campos",
+    "given": "Jon"
+   },
+   {
+    "family": "García-Ferrero",
+    "given": "Iker"
+   },
+   {
+    "family": "Etxaniz",
+    "given": "Julen"
+   },
+   {
+    "family": "de Lacalle",
+    "given": "Oier Lopez"
+   },
+   {
+    "family": "Agirre",
+    "given": "Eneko"
+   }
+  ],
+  "container-title": "Findings of the Association for Computational Linguistics: EMNLP 2023",
+  "page": "10776-10787",
+  "publisher": "Association for Computational Linguistics",
+  "DOI": "10.18653/v1/2023.findings-emnlp.722",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  }
+ },
+ {
+  "id": "salimi2026bench",
+  "type": "article",
+  "title": "AbductionBench: Benchmarking abductive reasoning in large language models",
+  "author": [
+   {
+    "family": "Salimi",
+    "given": "Moein"
+   },
+   {
+    "family": "Qeysarbeigi",
+    "given": "Amir"
+   },
+   {
+    "family": "Mohtasham",
+    "given": "Babak Hosseini"
+   },
+   {
+    "family": "Tehrani",
+    "given": "Faraz Doagoye"
+   },
+   {
+    "family": "Naieni",
+    "given": "Mahdi"
+   },
+   {
+    "family": "Sartipi",
+    "given": "Hanieh"
+   },
+   {
+    "family": "Nouri",
+    "given": "Ali"
+   },
+   {
+    "family": "Aghakasiri",
+    "given": "Amin"
+   },
+   {
+    "family": "Mahani",
+    "given": "Reyhane Khayatzade"
+   },
+   {
+    "family": "Siavoshani",
+    "given": "Mahdi Jafari"
+   },
+   {
+    "family": "Rohban",
+    "given": "Mohammad Hossein"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2611.10705",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "number": "arXiv:2611.10705",
+  "genre": "Preprint"
+ },
+ {
+  "id": "salimi2026survey",
+  "type": "article",
+  "title": "Wiring the 'why': A unified taxonomy and survey of abductive reasoning in LLMs",
+  "author": [
+   {
+    "family": "Salimi",
+    "given": "Moein"
+   },
+   {
+    "family": "Adim",
+    "given": "Shaygan"
+   },
+   {
+    "family": "Parnian",
+    "given": "Danial"
+   },
+   {
+    "family": "Alighardashi",
+    "given": "Nima"
+   },
+   {
+    "family": "Siavoshani",
+    "given": "Mahdi Jafari"
+   },
+   {
+    "family": "Rohban",
+    "given": "Mohammad Hossein"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2604.08016",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "number": "arXiv:2604.08016",
+  "genre": "Preprint"
+ },
+ {
+  "id": "schopf2026",
+  "type": "paper-conference",
+  "title": "Is this idea novel? An automated benchmark for judgment of research ideas",
+  "author": [
+   {
+    "family": "Schopf",
+    "given": "Tim"
+   },
+   {
+    "family": "Färber",
+    "given": "Michael"
+   }
+  ],
+  "container-title": "Proceedings of the Language Resources and Evaluation Conference",
+  "page": "4716-4727",
+  "publisher": "European Language Resources Association (ELRA)",
+  "DOI": "10.63317/4c3gy3f7epnj",
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     5
+    ]
+   ]
+  }
+ },
+ {
+  "id": "schurz2008",
+  "type": "article-journal",
+  "title": "Patterns of abduction",
+  "author": [
+   {
+    "family": "Schurz",
+    "given": "G."
+   }
+  ],
+  "container-title": "Synthese",
+  "volume": "164",
+  "issue": "2",
+  "page": "201-234",
+  "publisher": "Springer Science and Business Media LLC",
+  "DOI": "10.1007/s11229-007-9223-4",
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  }
+ },
+ {
+  "id": "shi2023",
+  "type": "article-journal",
+  "title": "Surprising combinations of research contents and contexts are related to impact and emerge with scientific outsiders from distant disciplines",
+  "author": [
+   {
+    "family": "Shi",
+    "given": "Feng"
+   },
+   {
+    "family": "Evans",
+    "given": "James"
+   }
+  ],
+  "container-title": "Nature Communications",
+  "volume": "14",
+  "issue": "1",
+  "publisher": "Springer Science and Business Media LLC",
+  "DOI": "10.1038/s41467-023-36741-4",
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     3,
+     24
+    ]
+   ]
+  },
+  "page": "1641"
+ },
+ {
+  "id": "si2024",
+  "type": "article",
+  "title": "Can LLMs generate novel research ideas? A large-scale human study with 100+ NLP researchers",
+  "author": [
+   {
+    "family": "Si",
+    "given": "Chenglei"
+   },
+   {
+    "family": "Yang",
+    "given": "Diyi"
+   },
+   {
+    "family": "Hashimoto",
+    "given": "Tatsunori"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2409.04109",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "number": "arXiv:2409.04109",
+  "genre": "Preprint"
+ },
+ {
+  "id": "sood2025",
+  "type": "article",
+  "title": "Abductive computational systems: Creative abduction and future directions",
+  "author": [
+   {
+    "family": "Sood",
+    "given": "Abhinav"
+   },
+   {
+    "family": "Grace",
+    "given": "Kazjon"
+   },
+   {
+    "family": "Wan",
+    "given": "Stephen"
+   },
+   {
+    "family": "Paris",
+    "given": "Cecile"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2507.08264",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "number": "arXiv:2507.08264",
+  "genre": "Preprint"
+ },
+ {
+  "id": "sternlicht2026",
+  "type": "article",
+  "title": "Old ideas, novel problems: The instability of LLM-based novelty evaluation",
+  "author": [
+   {
+    "family": "Sternlicht",
+    "given": "Noy"
+   },
+   {
+    "family": "Shahid",
+    "given": "Simra"
+   },
+   {
+    "family": "Jansen",
+    "given": "Peter"
+   },
+   {
+    "family": "Weld",
+    "given": "Daniel S."
+   },
+   {
+    "family": "Siangliulue",
+    "given": "Pao"
+   },
+   {
+    "family": "Hope",
+    "given": "Tom"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2610.02022",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "number": "arXiv:2610.02022",
+  "genre": "Preprint"
+ },
+ {
+  "id": "uzzi2013",
+  "type": "article-journal",
+  "title": "Atypical combinations and scientific impact",
+  "author": [
+   {
+    "family": "Uzzi",
+    "given": "Brian"
+   },
+   {
+    "family": "Mukherjee",
+    "given": "Satyam"
+   },
+   {
+    "family": "Stringer",
+    "given": "Michael"
+   },
+   {
+    "family": "Jones",
+    "given": "Ben"
+   }
+  ],
+  "container-title": "Science",
+  "volume": "342",
+  "issue": "6157",
+  "page": "468-472",
+  "publisher": "American Association for the Advancement of Science (AAAS)",
+  "DOI": "10.1126/science.1240474",
+  "issued": {
+   "date-parts": [
+    [
+     2013,
+     10,
+     25
+    ]
+   ]
+  }
+ },
+ {
+  "id": "wang2017",
+  "type": "article-journal",
+  "title": "Bias against novelty in science: A cautionary tale for users of bibliometric indicators",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Jian"
+   },
+   {
+    "family": "Veugelers",
+    "given": "Reinhilde"
+   },
+   {
+    "family": "Stephan",
+    "given": "Paula"
+   }
+  ],
+  "container-title": "Research Policy",
+  "volume": "46",
+  "issue": "8",
+  "page": "1416-1436",
+  "publisher": "Elsevier BV",
+  "DOI": "10.1016/j.respol.2017.06.006",
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     10
+    ]
+   ]
+  }
+ },
+ {
+  "id": "wang2020minilm",
+  "type": "article",
+  "title": "MiniLM: Deep self-attention distillation for task-agnostic compression of pre-trained transformers",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Wenhui"
+   },
+   {
+    "family": "Wei",
+    "given": "Furu"
+   },
+   {
+    "family": "Dong",
+    "given": "Li"
+   },
+   {
+    "family": "Bao",
+    "given": "Hangbo"
+   },
+   {
+    "family": "Yang",
+    "given": "Nan"
+   },
+   {
+    "family": "Zhou",
+    "given": "Ming"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2002.10957",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "number": "arXiv:2002.10957",
+  "genre": "Preprint"
+ },
+ {
+  "id": "wu2026",
+  "type": "paper-conference",
+  "title": "NovBench: Evaluating large language models on academic paper novelty assessment",
+  "author": [
+   {
+    "family": "Wu",
+    "given": "Wenqing"
+   },
+   {
+    "family": "Zhao",
+    "given": "Yi"
+   },
+   {
+    "family": "Wang",
+    "given": "Yuzhuo"
+   },
+   {
+    "family": "Li",
+    "given": "Siyou"
+   },
+   {
+    "family": "Shao",
+    "given": "Juexi"
+   },
+   {
+    "family": "Long",
+    "given": "Yunfei"
+   },
+   {
+    "family": "Zhang",
+    "given": "Chengzhi"
+   }
+  ],
+  "container-title": "Findings of the Association for Computational Linguistics: ACL 2026",
+  "page": "32103-32133",
+  "publisher": "Association for Computational Linguistics",
+  "DOI": "10.18653/v1/2026.findings-acl.1607",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "xiao2023",
+  "type": "paper-conference",
+  "title": "C-Pack: Packed resources for general Chinese embeddings",
+  "author": [
+   {
+    "family": "Xiao",
+    "given": "Shitao"
+   },
+   {
+    "family": "Liu",
+    "given": "Zheng"
+   },
+   {
+    "family": "Zhang",
+    "given": "Peitian"
+   },
+   {
+    "family": "Muennighoff",
+    "given": "Niklas"
+   },
+   {
+    "family": "Lian",
+    "given": "Defu"
+   },
+   {
+    "family": "Nie",
+    "given": "Jian-Yun"
+   }
+  ],
+  "container-title": "Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval",
+  "page": "641-649",
+  "publisher": "ACM",
+  "DOI": "10.1145/3626772.3657878",
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     7,
+     10
+    ]
+   ]
+  }
+ },
+ {
+  "id": "zahavy2026",
+  "type": "paper-conference",
+  "title": "Position: LLMs can't jump",
+  "author": [
+   {
+    "family": "Zahavy",
+    "given": "Tom"
+   }
+  ],
+  "container-title": "Proceedings of the 43rd International Conference on Machine Learning",
+  "collection-title": "Proceedings of Machine Learning Research",
+  "volume": "306",
+  "page": "172863-172872",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://proceedings.mlr.press/v306/zahavy26a.html"
+ },
+ {
+  "id": "zheng2023",
+  "type": "paper-conference",
+  "title": "Judging LLM-as-a-judge with MT-Bench and Chatbot Arena",
+  "author": [
+   {
+    "family": "Zheng",
+    "given": "Lianmin"
+   },
+   {
+    "family": "Chiang",
+    "given": "Wei-Lin"
+   },
+   {
+    "family": "Sheng",
+    "given": "Ying"
+   },
+   {
+    "family": "Zhuang",
+    "given": "Siyuan"
+   },
+   {
+    "family": "Wu",
+    "given": "Zhanghao"
+   },
+   {
+    "family": "Zhuang",
+    "given": "Yonghao"
+   },
+   {
+    "family": "Lin",
+    "given": "Zi"
+   },
+   {
+    "family": "Li",
+    "given": "Zhuohan"
+   },
+   {
+    "family": "Li",
+    "given": "Dacheng"
+   },
+   {
+    "family": "Xing",
+    "given": "Eric"
+   },
+   {
+    "family": "Zhang",
+    "given": "Hao"
+   },
+   {
+    "family": "Gonzalez",
+    "given": "Joseph"
+   },
+   {
+    "family": "Stoica",
+    "given": "Ion"
+   }
+  ],
+  "container-title": "Advances in Neural Information Processing Systems 36",
+  "page": "46595-46623",
+  "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+  "DOI": "10.52202/075280-2020",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  }
+ },
+ {
+  "id": "zhong2026",
+  "type": "article",
+  "title": "Before the action: Benchmarking LLMs on prospective hypothesis discovery",
+  "author": [
+   {
+    "family": "Zhong",
+    "given": "Tianyun"
+   },
+   {
+    "family": "Jiang",
+    "given": "Wangyi"
+   },
+   {
+    "family": "Wang",
+    "given": "Wei"
+   },
+   {
+    "family": "Chen",
+    "given": "Xuanang"
+   },
+   {
+    "family": "Lu",
+    "given": "Yaojie"
+   },
+   {
+    "family": "Ye",
+    "given": "Shiwei"
+   },
+   {
+    "family": "Shi",
+    "given": "Yuzhen"
+   },
+   {
+    "family": "Yang",
+    "given": "Boyu"
+   },
+   {
+    "family": "Wang",
+    "given": "Jinghang"
+   },
+   {
+    "family": "Li",
+    "given": "Han"
+   },
+   {
+    "family": "Zhai",
+    "given": "Weiqi"
+   },
+   {
+    "family": "Zhao",
+    "given": "Bing"
+   },
+   {
+    "family": "Wei",
+    "given": "Hu"
+   },
+   {
+    "family": "Yu",
+    "given": "Haiyang"
+   },
+   {
+    "family": "Li",
+    "given": "Yongbin"
+   },
+   {
+    "family": "Lin",
+    "given": "Hongyu"
+   },
+   {
+    "family": "Sun",
+    "given": "Le"
+   },
+   {
+    "family": "Han",
+    "given": "Xianpei"
+   }
+  ],
+  "publisher": "arXiv",
+  "DOI": "10.48550/arXiv.2607.15766",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "number": "arXiv:2607.15766",
+  "genre": "Preprint"
+ }
+]

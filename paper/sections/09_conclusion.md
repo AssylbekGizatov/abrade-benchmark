@@ -1,0 +1,5 @@
+# Conclusion
+
+ABRADE follows single claims through the hands of a language model and asks the same model to find the explanation that the authors had found. In {{f['items']}} papers and three models the novelty of a claim did not decide whether it survived. Its role did. Explanations were damaged more often than results, and they lost what makes them explanations: in a rewrite the caution, in a shortened text the mechanism. The models named the authors' explanation in about four cases of ten, and this ability did not protect explanations in their own rewrites. A list of three claims protected them almost completely.
+
+Three steps come next. People have to check the verdicts, and the kit for this is in the repository. The test has to be repeated on full papers, where a claim is stated in more than one place, and with models of other vendors. It should then be run with authors who read the result and object to it, because the numbers given here describe texts that no author has corrected yet.
