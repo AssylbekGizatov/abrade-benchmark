@@ -73,10 +73,11 @@ cp .env.example .env        # put your Anthropic API key there
 
 The spending cap is `budget.cap_usd` in [`configs/default.yaml`](configs/default.yaml). A request is not sent if its forecast would cross the cap. All responses are cached, so a second run costs nothing.
 
-Reproduce the statistics and the figures from the published outputs, without a key:
+Reproduce the statistics and the figures from the published outputs, without a key. The first run downloads a small embedding model and takes about ten minutes on four cores. The numbers are the same as in the paper; similarities between texts can differ in the fifth decimal.
 
 ```
-python -m abrade analyse
+pip install -e ".[notebooks]"
+python -m abrade analyse figures
 jupyter lab notebooks
 ```
 
