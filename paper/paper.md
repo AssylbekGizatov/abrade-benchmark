@@ -3,12 +3,13 @@ A Benchmark for Novelty Loss and Machine Abduction in Human–LLM Co-Authored Re
 :::
 
 ::: {custom-style="Author"}
-Gizatov Assylbek ![ORCID iD](orcid.png){height=0.38cm}
+Assylbek Gizatov [![ORCID iD](orcid.png){height=0.38cm}](https://orcid.org/0009-0009-2557-0767)
 :::
 
 ::: {custom-style="Affiliation"}
-Khalel Dosmukhamedov Atyrau University,\
-Atyrau, Kazakhstan.
+Independent Researcher, Atyrau, Kazakhstan\
+B.Sc. in Mathematical and Computational Science, Astana IT University\
+<https://orcid.org/0009-0009-2557-0767>
 :::
 
 # Abstract {-}

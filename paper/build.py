@@ -37,8 +37,12 @@ from abrade.config import HOME  # noqa: E402
 
 OUT = HOME / "paper"
 TITLE = "A Benchmark for Novelty Loss and Machine Abduction in Human\u2013LLM Co-Authored Research Writing"
-AUTHOR = "Gizatov Assylbek"
-AFFILIATION = ["Khalel Dosmukhamedov Atyrau University,", "Atyrau, Kazakhstan."]
+AUTHOR = "Assylbek Gizatov"
+ORCID = "https://orcid.org/0009-0009-2557-0767"
+AFFILIATION = [
+    "Independent Researcher, Atyrau, Kazakhstan",
+    "B.Sc. in Mathematical and Computational Science, Astana IT University",
+]
 FONT = "Times New Roman"
 MARK = re.compile(r"(<!-- results:start -->\n).*?(\n<!-- results:end -->)", re.S)
 
@@ -47,8 +51,8 @@ MARK = re.compile(r"(<!-- results:start -->\n).*?(\n<!-- results:end -->)", re.S
 def compose(f: dict) -> str:
     block = [
         f'::: {{custom-style="Title"}}\n{TITLE}\n:::',
-        f'::: {{custom-style="Author"}}\n{AUTHOR} ![ORCID iD](orcid.png){{height=0.38cm}}\n:::',
-        '::: {custom-style="Affiliation"}\n' + "\\\n".join(AFFILIATION) + "\n:::",
+        f'::: {{custom-style="Author"}}\n{AUTHOR} [![ORCID iD](orcid.png){{height=0.38cm}}]({ORCID})\n:::',
+        '::: {custom-style="Affiliation"}\n' + "\\\n".join([*AFFILIATION, f"<{ORCID}>"]) + "\n:::",
     ]
     parts = [report.fill(p.read_text(encoding="utf-8"), f).strip() for p in sorted((HERE / "sections").glob("*.md"))]
     return "\n\n".join(block + parts) + "\n"
@@ -278,6 +282,22 @@ def repair_formulas(doc) -> None:
             pr.remove(style)
 
 
+def link_icon(doc) -> None:
+    """Word keeps the link of a picture inside the picture, and LibreOffice reads no other form."""
+    for link in doc.element.body.findall(f".//{qn('w:hyperlink')}"):
+        inline = link.find(f".//{qn('wp:inline')}")
+        if inline is None:
+            continue
+        for side in "TBLR":
+            inline.set(f"dist{side}", "0")
+        click = OxmlElement("a:hlinkClick")
+        click.set(qn("r:id"), link.get(qn("r:id")))
+        inline.find(qn("wp:docPr")).append(click)
+        for run in list(link):
+            link.addprevious(run)
+        link.getparent().remove(link)
+
+
 def drop_build_paths(doc) -> None:
     """Pandoc stores the full paths of the style and of the references as properties of the document."""
     rels = doc.part.package.rels
@@ -288,6 +308,7 @@ def drop_build_paths(doc) -> None:
 def finish(path: Path) -> None:
     doc = Document(str(path))
     drop_build_paths(doc)
+    link_icon(doc)
     style_tables(doc)
     space_after_blocks(doc)
     keep_names_with_prompts(doc)

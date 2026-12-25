@@ -5,7 +5,8 @@ type: dataset
 authors:
   - family-names: Gizatov
     given-names: Assylbek
-    affiliation: Khalel Dosmukhamedov Atyrau University, Atyrau, Kazakhstan
+    affiliation: Independent Researcher, Atyrau, Kazakhstan
+    orcid: "https://orcid.org/0009-0009-2557-0767"
 version: 0.1.0
 date-released: 2026-12-25
 license: MIT

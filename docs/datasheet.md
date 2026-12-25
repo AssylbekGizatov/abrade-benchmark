@@ -6,7 +6,7 @@ The questions follow Gebru et al., Datasheets for Datasets, Communications of th
 
 **Purpose.** To measure what happens to new claims when a language model takes part in writing a paper, and whether the model can find the authors' explanation by itself.
 
-**Creator and funding.** Assylbek Gizatov, Khalel Dosmukhamedov Atyrau University. No external funding.
+**Creator and funding.** Assylbek Gizatov, independent researcher, Atyrau, Kazakhstan. No external funding.
 
 ## Composition
 
