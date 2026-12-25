@@ -7,8 +7,8 @@ Assylbek Gizatov [![ORCID iD](orcid.png){height=0.38cm}](https://orcid.org/0009-
 :::
 
 ::: {custom-style="Affiliation"}
-Independent Researcher, Atyrau, Kazakhstan\
 B.Sc. in Mathematical and Computational Science, Astana IT University\
+Astana, Kazakhstan\
 <https://orcid.org/0009-0009-2557-0767>
 :::
 

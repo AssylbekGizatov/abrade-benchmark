@@ -40,8 +40,8 @@ TITLE = "A Benchmark for Novelty Loss and Machine Abduction in Human\u2013LLM Co
 AUTHOR = "Assylbek Gizatov"
 ORCID = "https://orcid.org/0009-0009-2557-0767"
 AFFILIATION = [
-    "Independent Researcher, Atyrau, Kazakhstan",
     "B.Sc. in Mathematical and Computational Science, Astana IT University",
+    "Astana, Kazakhstan",
 ]
 FONT = "Times New Roman"
 MARK = re.compile(r"(<!-- results:start -->\n).*?(\n<!-- results:end -->)", re.S)
